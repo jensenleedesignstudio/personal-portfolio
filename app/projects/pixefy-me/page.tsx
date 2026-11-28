@@ -37,7 +37,7 @@ export default function PixefyMePage() {
             <span className = "reveal-line" style = {{animationDelay: "1s"}}>
             <iframe 
                 className = "mt-6 aspect-video w-full rounded"
-                src = "https://www.youtube.com/embed/zSaaSSfwRow?autoplay=1&mute=1&loop=1&playlist=zSaaSSfwRow&playsinline=1"
+                src = "https://www.youtube.com/embed/LQ805VhlL1s?autoplay=1&mute=1&loop=1&playlist=LQ805VhlL1s&playsinline=1"
                 title = "pixefy me import demo"
                 allow = "autoplay"
                 allowFullScreen
