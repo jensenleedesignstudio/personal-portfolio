@@ -88,17 +88,6 @@ export default function MyThoughtsOnGamingPage() {
 
                 <figure>
                     <Image 
-                        src = "/photos/fortnite2.jpg"
-                        alt = "fortnite screenshot"
-                        width = {2168}
-                        height = {1058}
-                        className = "reveal-line h-auto w-full"
-                        style = {{ animationDelay: "1.7s" }}
-                    />      
-                </figure>
-
-                <figure>
-                    <Image 
                         src = "/photos/fortnite3.jpg"
                         alt = "fortnite screenshot"
                         width = {2168}
