@@ -1,11 +1,9 @@
-import MovingBackground from "../components/MovingBackground"; 
 import Link from "next/link";
 export default function Home(){ 
 
   return (
     <main className = "relative flex min-h-screen flex-col px-6 py-12 font-mono text-sm text-stone-300">
       
-      <MovingBackground />
       
       <div className = "relative z-10 mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
