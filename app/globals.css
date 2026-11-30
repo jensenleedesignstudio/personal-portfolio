@@ -7,7 +7,7 @@
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-foreground: var(--foreground);  
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -47,4 +47,61 @@ body {
     opacity: 1;
     animation: none;
   }
+}
+
+.typing-text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .typing-text::after {
+    animation: caret-blink 1s step-end infinite;
+  }
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* For a single monospace line, set --typewriter-characters to its character count. */
+@media (prefers-reduced-motion: no-preference) {
+  .typewriter {
+    display: inline-block;
+    white-space: nowrap;
+    animation: typewriter-reveal var(--typewriter-duration, 1.5s)
+      steps(var(--typewriter-characters, 10), end) both;
+  }
+}
+
+@keyframes typewriter-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.sky-sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff8e6;
+  box-shadow: 0 0 4px #fff3cc;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-sparkle {
+    animation: sky-twinkle 2s ease-in-out infinite;
+  }
+}
+
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.65; }
 }

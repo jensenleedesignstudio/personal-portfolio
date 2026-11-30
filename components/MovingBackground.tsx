@@ -200,6 +200,19 @@ export default function MovingBackground() {
         style={{ backgroundImage: "radial-gradient(circle at var(--head-x, 0px) var(--head-y, 0px), white 0 3px, #fff3d7 5px, #ffd496cc 15px, #ffac6033 60px, transparent 180px), url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
       */}
       <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
+        {[[18, 32], [72, 54], [40, 76], [89, 18]].map(([x, y], index) => (
+          <span
+            key={index}
+            className="sky-sparkle"
+            style={{ left: x + "%", top: y + "%", animationDelay: index * 0.5 + "s" }}
+            onAnimationIteration={({ currentTarget }) => {
+              currentTarget.style.left = Math.random() * 100 + "%";
+              currentTarget.style.top = Math.random() * 100 + "%";
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

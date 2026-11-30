@@ -1,3 +1,4 @@
+import HobbyLine from "../components/HobbyLine";
 import Link from "next/link";
 export default function Home(){ 
 
@@ -28,6 +29,8 @@ export default function Home(){
               . i'm interested in ml and full stack development. i'd love to chat!
               </span>
             </p>
+
+        <HobbyLine />
         
         <nav className = "mt-auto flex flex-wrap justify-center gap-6 pt-8 text-stone-600">
           <a className="reveal-line" style={{ animationDelay: "2s" }} href = "mailto:j2355lee@uwaterloo.ca">email</a>
