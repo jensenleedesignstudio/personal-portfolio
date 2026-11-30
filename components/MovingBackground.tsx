@@ -5,14 +5,14 @@ import { useEffect, useRef } from "react";
 type Point = { x: number; y: number };
 
 // Stretch the back of the drop toward the last cursor position.
-function liquidOutline(head: Point, tail: Point, radius: number, time: number) {
+function liquidOutline(head: Point, tail: Point, radius: number, time: number, maxStretch = radius * 2.8, taper = 3) {
   const dx = tail.x - head.x;
   const dy = tail.y - head.y;
   const direction = Math.atan2(dy, dx);
-  const stretch = Math.min(Math.hypot(dx, dy), radius * 2.8);
+  const stretch = Math.min(Math.hypot(dx, dy), maxStretch);
   const points = Array.from({ length: 24 }, (_, i) => {
     const angle = (i / 24) * Math.PI * 2;
-    const wake = Math.max(0, Math.cos(angle - direction)) ** 3;
+    const wake = Math.max(0, Math.cos(angle - direction)) ** taper;
     const ripple = 1 + 0.09 * Math.sin(3 * angle + time) + 0.05 * Math.sin(5 * angle - time);
     const distance = radius * ripple + wake * stretch;
     return { x: head.x + Math.cos(angle) * distance, y: head.y + Math.sin(angle) * distance };
@@ -31,6 +31,80 @@ function liquidOutline(head: Point, tail: Point, radius: number, time: number) {
 export default function MovingBackground() {
   const backgroundRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
+  // Automatic shooting stars (paused)
+  /*
+  const streakRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const layer = streakRef.current;
+    if (!layer) return;
+    const streak = layer;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
+    let frame = 0;
+
+    function schedule() {
+      if (!motion.matches && !document.hidden) {
+        timer = window.setInterval(launch, 5000);
+      }
+    }
+
+    function launch() {
+      const horizontal = Math.random() < 0.5;
+      const length = horizontal ? window.innerWidth : window.innerHeight;
+      const breadth = horizontal ? window.innerHeight : window.innerWidth;
+      const forward = Math.random() < 0.5;
+      const radius = Math.min(7, Math.max(4, breadth * 0.008)) * 2;
+      const wake = Math.min(320, length * 0.48);
+      const margin = wake + radius * 2;
+      const start = forward ? -margin : length + margin;
+      const end = length - start;
+      const from = breadth * Math.random();
+      const drift = breadth * Math.random() - from;
+      const distance = Math.hypot(end - start, drift);
+      const started = performance.now();
+
+      function draw(now: number) {
+        const progress = (now - started) / 1500;
+        if (progress >= 1) {
+          streak.style.clipPath = "inset(50%)";
+          return;
+        }
+        const along = start + (end - start) * progress;
+        const across = from + drift * progress;
+        const head = horizontal ? { x: along, y: across } : { x: across, y: along };
+        const tail = {
+          x: head.x - wake * (horizontal ? end - start : drift) / distance,
+          y: head.y - wake * (horizontal ? drift : end - start) / distance,
+        };
+        streak.style.clipPath = liquidOutline(head, tail, radius, now / 330, wake, 42);
+        streak.style.setProperty("--head-x", head.x + "px");
+        streak.style.setProperty("--head-y", head.y + "px");
+        frame = requestAnimationFrame(draw);
+      }
+      frame = requestAnimationFrame(draw);
+    }
+
+    function stop() {
+      clearInterval(timer);
+      cancelAnimationFrame(frame);
+      streak.style.clipPath = "inset(50%)";
+    }
+    function restart() {
+      stop();
+      schedule();
+    }
+    schedule();
+    motion.addEventListener("change", restart);
+    document.addEventListener("visibilitychange", restart);
+    return () => {
+      stop();
+      motion.removeEventListener("change", restart);
+      document.removeEventListener("visibilitychange", restart);
+    };
+  }, []);
+  */
+
 
   useEffect(() => {
     const background = backgroundRef.current;
@@ -62,7 +136,7 @@ export default function MovingBackground() {
         const follow = 1 - Math.exp(-dt / 150);
         tail.x += (head.x - tail.x) * follow;
         tail.y += (head.y - tail.y) * follow;
-        const size = Math.min(110, Math.max(55, window.innerWidth * 0.075));
+        const size = Math.min(110, Math.max(55, window.innerWidth * 0.075)) * 1.25;
         const fade = Math.min(1, (800 - age) / 550);
         sunset.style.clipPath = liquidOutline(head, tail, size * fade, now / 330);
       } else {
@@ -117,6 +191,10 @@ export default function MovingBackground() {
         style={{ backgroundImage: "url('/background.jpg')", transform: "scale(1.2)" }} />
       <div ref={revealRef} className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
+      {/*
+      <div ref={streakRef} className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "radial-gradient(circle at var(--head-x, 0px) var(--head-y, 0px), white 0 3px, #fff3d7 5px, #ffd496cc 15px, #ffac6033 60px, transparent 180px), url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
+      */}
       <div className="absolute inset-0 bg-black/40" />
     </div>
   );
