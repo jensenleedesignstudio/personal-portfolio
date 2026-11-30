@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+const imageTransform = "perspective(1200px) var(--parallax, scale(1.2))";
+
 type Point = { x: number; y: number };
 
 // Stretch the back of the drop toward the last cursor position.
@@ -29,7 +31,7 @@ function liquidOutline(head: Point, tail: Point, radius: number, time: number, m
 }
 
 export default function MovingBackground() {
-  const backgroundRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   // Automatic shooting stars (paused)
   /*
@@ -107,10 +109,10 @@ export default function MovingBackground() {
 
 
   useEffect(() => {
-    const background = backgroundRef.current;
+    const container = containerRef.current;
     const reveal = revealRef.current;
-    if (!background || !reveal) return;
-    const base = background;
+    if (!container || !reveal) return;
+    const scene = container;
     const sunset = reveal;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const target = { x: 0, y: 0 };
@@ -127,8 +129,8 @@ export default function MovingBackground() {
       const smoothing = 1 - Math.exp(-dt / 260);
       position.x += (target.x - position.x) * smoothing;
       position.y += (target.y - position.y) * smoothing;
-      base.style.transform = `translate3d(${-position.x * 30}px, ${-position.y * 30}px, 0)
-        rotateX(${-position.y * 4}deg) rotateY(${position.x * 4}deg) scale(1.2)`;
+      scene.style.setProperty("--parallax", `translate3d(${-position.x * 30}px, ${-position.y * 30}px, 0)
+        rotateX(${-position.y * 4}deg) rotateY(${position.x * 4}deg) scale(1.2)`);
 
       const age = now - lastMove;
       if (age < 800) {
@@ -168,7 +170,7 @@ export default function MovingBackground() {
       frame = 0;
       lastMove = -Infinity;
       position.x = position.y = target.x = target.y = 0;
-      base.style.transform = "scale(1.2)";
+      scene.style.removeProperty("--parallax");
       sunset.style.clipPath = "inset(50%)";
     }
 
@@ -186,11 +188,13 @@ export default function MovingBackground() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black" style={{ perspective: "1200px" }}>
-      <div ref={backgroundRef} className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/background.jpg')", transform: "scale(1.2)" }} />
-      <div ref={revealRef} className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
+    <div ref={containerRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black">
+      <div className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/background.jpg')", transform: imageTransform }} />
+      <div ref={revealRef} className="absolute inset-0" style={{ clipPath: "inset(50%)" }}>
+        <div className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/backgroundwebsite.png')", transform: imageTransform }} />
+      </div>
       {/*
       <div ref={streakRef} className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "radial-gradient(circle at var(--head-x, 0px) var(--head-y, 0px), white 0 3px, #fff3d7 5px, #ffd496cc 15px, #ffac6033 60px, transparent 180px), url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
