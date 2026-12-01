@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function MyThoughtsOnUniPage() { 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 font-mono text-sm text-stone-300">
+    <main className = "flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
             <header className = "flex items-center justify-between">

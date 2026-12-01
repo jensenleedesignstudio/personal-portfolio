@@ -25,7 +25,7 @@ const photos = photoRows.flat();
 
 export default function MyThoughtsOnGamingPage() { 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 font-mono text-sm text-stone-300">
+    <main className = "flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[960px] flex-1 flex-col">
 
             <header className = "mx-auto w-full max-w-[480px] flex items-center justify-between">
