@@ -1,10 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
+
+const projects = [
+  {
+    "slug": "pixefy-me",
+    "title": "pixefy me",
+    "description": "an ai-powered platform using computer vision and generative AI to turn photos into personalised pixel-art avatars"
+  },
+  {
+    "slug": "block-brawl",
+    "title": "block brawl",
+    "description": "a fast pace arcade boxing game using webcam-based controls and reinforced learning opponents"
+  },
+  {
+    "slug": "3d-liver-tumour-segmentation",
+    "title": "3d liver tumour segmentation",
+    "description": "a 3d medical imaging project for liver tumour segmentation using deep learning techniques"
+  },
+  {
+    "slug": "vigor-momentum",
+    "title": "vigor momentum",
+    "description": "an all-in-one fitness tracking application using large data structures and algorithims"
+  }
+];
 
 export default function ProjectsPage() {
 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
-        <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
+    <main className = "flex min-h-screen flex-col px-6 py-12 font-mono text-sm text-stone-300">
+        <div className = "mx-auto flex w-full max-w-[580px] flex-1 flex-col">
 
             <header className = "flex items-center justify-between">
                 <h1 className = "text-stone-50">
@@ -13,59 +37,23 @@ export default function ProjectsPage() {
                 </h1>
             </header>
 
-                <ul className = "mt-6 space-y-4">
-
-                    <li>
-                        <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
-                        <h2 className = "text-stone-300">
-                            <Link href = "/projects/pixefy-me">
-                                pixefy me
-                            </Link>
-                            </h2>
-                            <p className = "mt-1 text-xs text-stone-400">
-                                an ai-powered platform using computer vision and generative AI to turn photos into personalised pixel-art avatars
-                            </p>
-                        </span>
-                    </li>
-
-                    <li>
-                        <span className = "reveal-line" style = {{animationDelay: "1s"}}>
-                        <h2 className = "text-stone-300">
-                            <Link href = "/projects/block-brawl">
-                                block brawl
-                            </Link>
-                            </h2>
-                            <p className = "mt-1 text-xs text-stone-400">
-                                a fast pace arcade boxing game using webcam-based controls and reinforced learning opponents
-                            </p>
-                        </span>
-                    </li>
-                    <li>
-                        <span className = "reveal-line" style = {{animationDelay: "1.5s"}}>
-                        <h2 className = "text-stone-300">
-                            <Link href = "/projects/3d-liver-tumour-segmentation">
-                                3d liver tumour segmentation
-                            </Link>
-                        </h2>
-                            <p className = "mt-1 text-xs text-stone-400">
-                                a 3d medical imaging project for liver tumour segmentation using deep learning techniques
-                            </p>
-                        </span>
-                    </li>
-                    <li>
-                        <span className = "reveal-line" style = {{animationDelay: "2s"}}>
-                        <h2 className = "text-stone-300">
-                            <Link href = "/projects/vigor-momentum">
-                                vigor momentum
-                            </Link>
-                        </h2>
-                            <p className = "mt-1 text-xs text-stone-400">
-                                an all-in-one fitness tracking application using large data structures and algorithims
-                            </p>
-                        </span>
-                    </li>
-
-                </ul>
+            <ul className="mx-auto mt-7 grid w-full max-w-[282px] grid-cols-1 gap-4 min-[560px]:max-w-none min-[560px]:grid-cols-2">
+              {projects.map(({ slug, title, description }, index) => (
+                <li key={slug} className="reveal-line" style={{ animationDelay: `${0.12 * index}s` }}>
+                  <Link href={`/projects/${slug}`}
+                    className="group flex aspect-square flex-col overflow-hidden rounded-xl bg-[#1e1e1e]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <div className="px-5 pt-5">
+                      <h2 className="text-sm font-semibold text-stone-50">{title}</h2>
+                      <p className="mt-2 text-xs leading-relaxed text-stone-400">{description}</p>
+                    </div>
+                    <div className="relative mx-auto mt-auto aspect-video w-4/5 shrink-0 origin-bottom overflow-hidden rounded-t-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110">
+                      <Image src={`/project-thumbnails/${slug}.jpg`} alt="" fill sizes="250px"
+                        className="object-cover object-center" />
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
             <nav className = "mt-auto flex flex-wrap justify-center gap-6 pt-8 text-stone-600">
                 <a className="reveal-line" style={{ animationDelay: "2.5s" }} href = "mailto:j2355lee@uwaterloo.ca">email</a>
