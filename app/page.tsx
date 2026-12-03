@@ -1,26 +1,15 @@
 import HobbyLine from "../components/HobbyLine";
-import Link from "next/link";
 export default function Home(){ 
 
   return (
-    <main className = "relative flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
+    <main className = "relative flex flex-1 flex-col px-6 pt-6 pb-12 text-sm text-stone-300">
       
       
       <div className = "relative z-10 mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
-        <header className = "flex items-center justify-between">
-          
-          <span className = "reveal-line" style = {{animationDelay: "0.8"}}>
-          <h1 className = "text-stone-50">jensen lee</h1>
-          </span>
+        
 
-          <nav className = "flex gap-6 text-stone-400">
-            <Link href = "/writing">writing</Link>
-            <Link href = "/projects">projects</Link>
-          </nav>
-        </header>
-
-            <p className = "mt-6 leading-relaxed">
+            <p className = "leading-relaxed">
               <span className = "reveal-line" style = {{animationDelay: "1s"}}> 
                 hi! i'm currently studying biomedical engineering at the{" "}
                 <a href="https://uwaterloo.ca/biomedical-engineering/" target="_blank" rel="noopener noreferrer"

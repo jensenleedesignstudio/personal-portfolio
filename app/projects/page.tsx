@@ -27,15 +27,10 @@ const projects = [
 export default function ProjectsPage() {
 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 font-mono text-sm text-stone-300">
+    <main className = "flex flex-1 flex-col px-6 pt-6 pb-12 font-mono text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[580px] flex-1 flex-col">
 
-            <header className = "flex items-center justify-between">
-                <h1 className = "text-stone-50">
-                    <Link href = "/">jensen lee</Link>
-                    <span className = "text-stone-400"> / projects</span>
-                </h1>
-            </header>
+            <h1 className="mx-auto w-full max-w-[480px] text-stone-50">projects</h1>
 
             <ul className="mx-auto mt-7 grid w-full max-w-[282px] grid-cols-1 gap-4 min-[560px]:max-w-none min-[560px]:grid-cols-2">
               {projects.map(({ slug, title, description }, index) => (

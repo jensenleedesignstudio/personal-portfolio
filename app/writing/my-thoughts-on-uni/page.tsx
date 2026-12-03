@@ -1,20 +1,10 @@
-import Link from "next/link";
 
 export default function MyThoughtsOnUniPage() { 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
+    <main className = "flex flex-1 flex-col px-6 pt-6 pb-12 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
-            <header className = "flex items-center justify-between">
-                <h1 className = "text-stone-50">
-                    <Link href = "/">jensen lee</Link>
-                    <span className = "text-stone-400"> 
-                        {" / "}
-                        <Link href = "/writing" className = "hover:underline">writing</Link>
-                        {" / my thoughts on university so far"}
-                    </span>
-                </h1>
-            </header>
+            <h1 className="mx-auto w-full max-w-[480px] text-stone-50">my thoughts on uni</h1>
 
             <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
             <h1 className = "mt-4 text-xl text-stone-400">two months in waterloo</h1>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 
 const photoRows = [
@@ -25,19 +24,10 @@ const photos = photoRows.flat();
 
 export default function MyThoughtsOnGamingPage() { 
   return (
-    <main className = "flex min-h-screen flex-col px-6 py-12 text-sm text-stone-300">
+    <main className = "flex flex-1 flex-col px-6 pt-6 pb-12 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[960px] flex-1 flex-col">
 
-            <header className = "mx-auto w-full max-w-[480px] flex items-center justify-between">
-                <h1 className = "text-stone-50">
-                    <Link href = "/">jensen lee</Link>
-                    <span className = "text-stone-400"> 
-                        {" / "}
-                        <Link href = "/writing" className = "hover:underline">writing</Link>
-                        {" / my thoughts on gaming"}
-                    </span>
-                </h1>
-            </header>
+            <h1 className="mx-auto w-full max-w-[480px] text-stone-50">my thoughts on gaming</h1>
         
             <h1 className = "mx-auto mt-4 w-full max-w-[480px] text-sm text-stone-400">in progress... for now look at some of these:</h1>
 
