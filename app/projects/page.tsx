@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
@@ -40,8 +39,15 @@ export default function ProjectsPage() {
                       <p className="mt-2 text-xs leading-relaxed text-stone-400">{description}</p>
                     </div>
                     <div className="relative mx-auto mt-auto aspect-video w-4/5 shrink-0 origin-bottom overflow-hidden rounded-t-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110">
-                      <Image src={`/project-thumbnails/${slug}.jpg`} alt="" fill sizes="250px"
-                        className="object-cover object-center" />
+                      <video
+                        className="pointer-events-none h-full w-full object-cover motion-reduce:hidden"
+                        poster={`/project-thumbnails/${slug}.jpg`}
+                        autoPlay muted loop playsInline preload="none" aria-hidden="true"
+                      >
+                        <source src={`/project-demos/${slug}.mp4`} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+                      </video>
+                      <img src={`/project-thumbnails/${slug}.jpg`} alt=""
+                        className="hidden h-full w-full object-cover motion-reduce:block" />
                     </div>
                   </Link>
                 </li>
