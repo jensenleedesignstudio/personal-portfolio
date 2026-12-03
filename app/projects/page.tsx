@@ -35,7 +35,7 @@ export default function ProjectsPage() {
                   <Link href={`/projects/${slug}`}
                     className="group flex aspect-square flex-col overflow-hidden rounded-xl bg-[#1e1e1e]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                     <div className="px-5 pt-5">
-                      <h2 className="text-sm font-semibold text-stone-50">{title}</h2>
+                      <h2 className="text-sm text-stone-300">{title}</h2>
                       <p className="mt-2 text-xs leading-relaxed text-stone-400">{description}</p>
                     </div>
                     <div className="relative mx-auto mt-auto aspect-video w-4/5 shrink-0 origin-bottom overflow-hidden rounded-t-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110">
