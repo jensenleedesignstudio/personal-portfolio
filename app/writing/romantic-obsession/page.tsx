@@ -1,16 +1,16 @@
 
 export default function RomanticObsessionPage() { 
   return (
-    <main className = "flex flex-1 flex-col px-6 pt-6 pb-12 text-sm text-stone-300">
+    <main className = "writing-page flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
             <h1 className="mx-auto w-full max-w-[480px] text-stone-50">romantic obsession</h1>
 
-            <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
+            <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
             <h1 className = "mt-4 text-xl text-stone-400">what is love?</h1>
             </span>
             
-            <span className = "reveal-line" style = {{animationDelay: "1s"}}>
+            <span className = "reveal-line" style = {{animationDelay: "50ms"}}>
             <h1 className = "mt-4 text-sm text-stone-400">in today's society we often misinterpret kindness for some sort of "love."
                 a compliment. a smile. a hug. the slightest bit of attention can convince us that there is something deeper beneath the surface.
                 the next day you dream. you imagine the scenarios, overanalysing the interactions. you begin to develop feelings for someone who you barely know. 
@@ -43,12 +43,6 @@ export default function RomanticObsessionPage() {
             </h1>
             </span>
 
-        <nav className = "mt-auto flex flex-wrap justify-center gap-6 pt-8 text-stone-600">
-          <a className="reveal-line" style={{ animationDelay: "2.5s" }} href = "mailto:j2355lee@uwaterloo.ca">email</a>
-          <a className="reveal-line" style={{ animationDelay: "2.65s" }} href = "https://www.linkedin.com/in/jensen-lee-33b339319/" target = "_blank" rel = "noopener">linkedin</a>
-          <a className="reveal-line" style={{ animationDelay: "2.8s" }} href = "https://github.com/jensenleedesignstudio" target = "_blank" rel = "noopener">github</a>
-          <a className="reveal-line" style={{ animationDelay: "2.95s" }} href = "https://x.com/__JensenLee_" aria-label = "X profile" target = "_blank" rel = "noopener">𝕏</a>
-        </nav>
 
         </div>
     </main>

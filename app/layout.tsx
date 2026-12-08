@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MovingBackground from "../components/MovingBackground";
+import SocialFooter from "../components/SocialFooter";
 import SiteHeader from "../components/SiteHeader";
 
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
           </div>
           {children}
+          <SocialFooter />
         </div>
       </body>
     </html>

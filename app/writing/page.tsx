@@ -3,14 +3,14 @@ import Link from "next/link";
 export default function WritingPage() {
 
     return (
-        <main className = "flex flex-1 flex-col px-6 pt-6 pb-12 text-sm text-stone-300">
+        <main className = "writing-page flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
             <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
                 
 
                 <ul className = "mt-6 space-y-4">
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/the-beauty-of-failure">
                                 the beauty of failure
@@ -23,7 +23,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "1s"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "50ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/my-thoughts-on-uni">
                                 my thoughts on university so far
@@ -36,7 +36,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "1.5s"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "100ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/my-thoughts-on-gaming">
                                 my thoughts on gaming
@@ -49,7 +49,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "2s"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "150ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/romantic-obsession">
                                 romantic obsession
@@ -63,12 +63,6 @@ export default function WritingPage() {
                     
                 </ul>
 
-            <nav className = "mt-auto flex flex-wrap justify-center gap-6 pt-8 text-stone-600">
-                <a className="reveal-line" style={{ animationDelay: "2.5s" }} href = "mailto:j2355lee@uwaterloo.ca">email</a>
-                <a className="reveal-line" style={{ animationDelay: "2.65s" }} href = "https://www.linkedin.com/in/jensen-lee-33b339319/" target = "_blank" rel = "noopener">linkedin</a>
-                <a className="reveal-line" style={{ animationDelay: "2.8s" }} href = "https://github.com/jensenleedesignstudio" target = "_blank" rel = "noopener">github</a>
-                <a className="reveal-line" style={{ animationDelay: "2.95s" }} href = "https://x.com/__JensenLee_" aria-label = "X profile" target = "_blank" rel = "noopener">𝕏</a>
-            </nav>
             
             </div>
         </main>
