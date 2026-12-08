@@ -29,10 +29,6 @@ body {
   animation: reveal 0.8s ease forwards;
 }
 
-.writing-page .reveal-line {
-  animation-duration: 180ms;
-}
-
 @keyframes reveal {
   from {
     opacity: 0;

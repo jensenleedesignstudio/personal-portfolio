@@ -10,7 +10,7 @@ export default function WritingPage() {
                 <ul className = "mt-6 space-y-4">
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "0s"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/the-beauty-of-failure">
                                 the beauty of failure
@@ -23,7 +23,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "50ms"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "120ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/my-thoughts-on-uni">
                                 my thoughts on university so far
@@ -36,7 +36,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "100ms"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "240ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/my-thoughts-on-gaming">
                                 my thoughts on gaming
@@ -49,7 +49,7 @@ export default function WritingPage() {
                     </li>
 
                     <li>
-                        <span className = "reveal-line" style = {{animationDelay: "150ms"}}>
+                        <span className = "reveal-line" style = {{animationDelay: "360ms"}}>
                         <h2 className = "text-stone-300">
                             <Link href = "/writing/romantic-obsession">
                                 romantic obsession

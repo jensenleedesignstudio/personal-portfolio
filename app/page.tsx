@@ -10,7 +10,7 @@ export default function Home(){
         
 
             <p className = "leading-relaxed">
-              <span className = "reveal-line" style = {{animationDelay: "1s"}}> 
+              <span className = "reveal-line" style = {{animationDelay: "0.8s"}}> 
                 hi! i'm currently studying biomedical engineering at the{" "}
                 <a href="https://uwaterloo.ca/biomedical-engineering/" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 align-baseline bg-yellow-200 text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-200">
