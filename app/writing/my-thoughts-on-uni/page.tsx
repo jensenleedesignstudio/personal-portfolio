@@ -22,7 +22,7 @@ export default function MyThoughtsOnUniPage() {
                 <br/><br/>
                 i've spent way too many hours exploring this old campus. more than i'd like to admit. i met so many cool "strangers?" who somehow
                 become familar faces in a week or two. and i've spent a quite a bit of time just talking and hanging out with people. 
-                the next day it hits me. there is an enourmous pile of papers and work i have to do. 
+                the next day it hits me. there is an enormous pile of papers and work i have to do. 
                 <br/><br/>
                 tommorow is a reccuring theme.
                 <br/><br/>
