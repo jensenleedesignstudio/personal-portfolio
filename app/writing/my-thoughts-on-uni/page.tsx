@@ -24,7 +24,7 @@ export default function MyThoughtsOnUniPage() {
                 become familar faces in a week or two. and i've spent a quite a bit of time just talking and hanging out with people. 
                 the next day it hits me. there is an enormous pile of papers and work i have to do. 
                 <br/><br/>
-                tommorow is a reccuring theme.
+                tomorrow is a recurring theme.
                 <br/><br/>
                 there's this constant feeling that i'm behind. behind on lectures. behind on sleep. behind on the nightly debriefs #fomo. behind 
                 on whatever everyone else seems to be doing with their lives. it's funny how you can be surrounded by thousands of students the same age 
@@ -37,16 +37,16 @@ export default function MyThoughtsOnUniPage() {
                 brain rot somehow turns into hours, where the most pointless discussions become the funniest memories. where ultimately the best times talking 
                 turns into some of the most valuable lessons and information i learned. 
                 <br/><br/>
-                i remember taliking about this with a few friends. i wonder how many places that we'll remember when we get older. the 4 am nights. the debriefs. 
+                i remember talking about this with a few friends. i wonder how many places that we'll remember when we get older. the 4 am nights. the debriefs. 
                 the places that mean absolutely nothing to a stranger but somehow hold massive chapters of our lives. 
                 <br/><br/>
-                one of the biggest contributors to these chapters of my life have been saying yes. random plans. unfamilar places. conversations 
-                with people i probably wouldn't have apparoached before. at times nothing comes out of it. somtimes i go home where 
-                i genuinely wonder why i even bothered. but ocassionally, something happens that makes the entire day worth remembering. 
+                one of the biggest contributors to these chapters of my life have been saying yes. random plans. unfamiliar places. conversations 
+                with people i probably wouldn't have approached before. at times nothing comes out of it. sometimes i go home where 
+                i genuinely wonder why i even bothered. but occasionally, something happens that makes the entire day worth remembering. 
                 <br/><br/>
                 and i think that is what i've been enjoying the most. not knowing. 
                 <br/><br/>
-                not knowing who i'll meet tommorow. where i'll end up next weekend. whether the people i talked to yesterday 
+                not knowing who i'll meet tomorrow. where i'll end up next weekend. whether the people i talked to yesterday 
                 will become lifelong friends. 
                 <br/><br/>
                 everyday i still worry about falling behind. am i really doing enough to get to where i wanna be. but maybe along 
@@ -60,7 +60,7 @@ export default function MyThoughtsOnUniPage() {
                 <br/><br/>
                 i've learned that a perfectly good day can consist of getting nothing done. 
                 <br/><br/>
-                <strong>maybe, just maybe, i'll catch up tommorow. but immma chud out a little first.</strong>
+                <strong>maybe, just maybe, i'll catch up tommorow. but imma chud out a little first.</strong>
 
             </h1>
             </span>
