@@ -7,7 +7,7 @@ export default function TheBeautyOfFailurePage() {
             
 
             <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
-            <h1 className = "mt-4 text-xl text-stone-400">the beauty of failure</h1>
+                <span className="typewriter [--typewriter-characters:14]">in progress...</span>
             </span>
 
             <span className = "reveal-line" style = {{animationDelay: "50ms"}}>

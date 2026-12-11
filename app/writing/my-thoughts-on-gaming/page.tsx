@@ -26,10 +26,8 @@ export default function MyThoughtsOnGamingPage() {
   return (
     <main className = "writing-page flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[960px] flex-1 flex-col">
-
-            <h1 className="mx-auto w-full max-w-[480px] text-stone-50">my thoughts on gaming</h1>
         
-            <h1 className = "mx-auto mt-4 w-full max-w-[480px] text-sm text-stone-400">in progress... for now look at some of these:</h1>
+          <span className="typewriter [--typewriter-characters:14]">in progress...for now look at some of these:</span>
 
             <section aria-label="Gaming screenshots" className="mt-10 flex flex-col gap-4">
                 {photoRows.map((row) => (
