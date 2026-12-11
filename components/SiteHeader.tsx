@@ -2,13 +2,12 @@ import Link from "next/link";
 
 export default function SiteHeader() {
     return (
-        <header className = "flex items-center justify-between mx-auto w-full max-w-[480px]">
-          
-          <Link href = "/">
-            <h1 className = "text-stone-50">jensen lee</h1>
-          </Link>
+        <header className = "flex flex-col items-start gap-3">
+          <h1 className = "text-3xl font-medium leading-tight text-stone-50 md:text-4xl">
+            <Link href = "/">jensen lee</Link>
+          </h1>
 
-          <nav className = "flex gap-6 text-stone-400">
+          <nav aria-label = "Main navigation" className="flex gap-6 text-sm text-stone-400">
             <Link href = "/writing">writing</Link>
             <Link href = "/projects">projects</Link>
           </nav>
