@@ -48,8 +48,9 @@ export default function SiteHeader() {
         <Link href = {active.href}>{active.label}</Link>
       </h1>
 
-      <nav aria-label = "Main navigation" className = "flex flex-wrap gap-x-6 gap-y-2 text-base md:text-lg text-stone-400"> {links.map((link) => (
-          <Link key = {link.href} href = {link.href}>
+      <nav aria-label = "Main navigation" className = "flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-lg text-stone-400">
+        {links.map((link) => (
+          <Link key = {link.href} href={link.href} className = "before:mr-2 before:content-['·'] first:before:content-none">
             {link.label}
           </Link>
         ))}
