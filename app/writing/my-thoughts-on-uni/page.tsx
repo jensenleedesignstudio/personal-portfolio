@@ -4,8 +4,6 @@ export default function MyThoughtsOnUniPage() {
     <main className = "writing-page flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
 
-            <h1 className="mx-auto w-full max-w-[480px] text-stone-50">my thoughts on uni</h1>
-
             <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
             <h1 className = "mt-4 text-xl text-stone-400">two months in waterloo</h1>
             </span>
