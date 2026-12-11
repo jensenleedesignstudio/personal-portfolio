@@ -10,10 +10,25 @@ const sections = [
   { href: "/projects", label: "projects" },
 ];
 
+const pages = [
+  ...sections, 
+  { href: "/writing/the-beauty-of-failure", label: "the beauty of failure" },
+  { href: "/writing/my-thoughts-on-uni", label: "my thoughts on university so far" },
+  { href: "/writing/my-thoughts-on-gaming", label: "my thoughts on gaming" },
+  { href: "/writing/romantic-obsession", label: "romantic obsession" },
+  { href: "/projects/pixefy-me", label: "pixefy me" },
+  { href: "/projects/block-brawl", label: "block brawl" },
+  { href: "/projects/3d-liver-tumour-segmentation", label: "3d liver tumour segmentation" },
+  { href: "/projects/vigor-momentum", label: "vigor momentum" },
+];
+
 export default function SiteHeader() {
   const pathname = usePathname();
   const sectionPath = "/" + pathname.split("/")[1];
-  const active = sections.find((section) => section.href === sectionPath) ?? sections[0];
+  const active =
+    pages.find((page) => page.href === pathname) ??
+    sections.find((section) => section.href === sectionPath) ??
+    sections[0];
 
   const [visited, setVisited] = useState([active.href]);
 
@@ -22,8 +37,9 @@ export default function SiteHeader() {
     setVisited([...earlier, active.href]);
   }
 
-  const links = sections
-    .filter((section) => section.href !== active.href)
+  const links = pages
+    .filter((page) => sections.includes(page) || visited.includes(page.href))
+    .filter((page) => page.href !== active.href)
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
@@ -32,8 +48,7 @@ export default function SiteHeader() {
         <Link href = {active.href}>{active.label}</Link>
       </h1>
 
-      <nav aria-label = "Main navigation" className = "flex gap-6 text-sm text-stone-400">
-        {links.map((link) => (
+      <nav aria-label = "Main navigation" className = "flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-400">        {links.map((link) => (
           <Link key = {link.href} href = {link.href}>
             {link.label}
           </Link>
