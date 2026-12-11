@@ -8,7 +8,6 @@ return (
             
 
         <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
-        <h1 className = "mt-6 text-2xl text-stone-50">3d liver tumour segmentation</h1>
 
         <a
         href = "https://github.com/jensenleedesignstudio/3d-liver-segmentation-project" 

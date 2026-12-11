@@ -7,7 +7,6 @@ export default function BlockBrawlPage() {
             
 
         <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
-        <h1 className = "mt-6 text-2xl text-stone-50">block brawl</h1>
 
         <a
         href = "https://block-brawl-ecru.vercel.app"

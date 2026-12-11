@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import SocialFooter from "./SocialFooter"
 
 const sections = [
   { href: "/", label: "jensen lee" },
@@ -55,6 +56,7 @@ export default function SiteHeader() {
           </Link>
         ))}
       </nav>
+      <SocialFooter />
     </header>
   );
 }

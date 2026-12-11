@@ -33,8 +33,8 @@ export default function ProjectsPage() {
               {projects.map(({ slug, title, description }, index) => (
                 <li key={slug} className="reveal-line" style={{ animationDelay: `${0.12 * index}s` }}>
                   <Link href={`/projects/${slug}`}
-                    className="group flex aspect-square flex-col overflow-hidden rounded-xl bg-[#1e1e1e]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                    <div className="px-5 pt-5">
+                    className="group flex h-full min-h-68 flex-col overflow-hidden rounded-xl bg-[#1e1e1e]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <div className="px-5 pt-5 pb-3">
                       <h2 className="text-sm text-stone-300">{title}</h2>
                       <p className="mt-2 text-xs leading-relaxed text-stone-400">{description}</p>
                     </div>
