@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MovingBackground />
 
         <div className = "relative z-10 flex min-h-screen flex-col">
-          <div className = "mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-6 pt-12 md:grid-cols-[1fr_2fr] md:gap-16 md:-translate-x-46">
+          <div className = "mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-6 pt-16 md:grid-cols-[1fr_2fr] md:gap-16 md:-translate-x-46">
             <SiteHeader />
           <div className = "min-w-0">
           {children}

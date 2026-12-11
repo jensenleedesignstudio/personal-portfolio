@@ -43,12 +43,12 @@ export default function SiteHeader() {
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
-    <header className = "flex flex-col items-start gap-3">
+    <header className = "flex flex-col items-start gap-3 md:sticky md:top-16 md:self-start">
       <h1 className = "text-3xl font-medium leading-tight text-stone-50 md:text-4xl">
         <Link href = {active.href}>{active.label}</Link>
       </h1>
 
-      <nav aria-label = "Main navigation" className = "flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-400">        {links.map((link) => (
+      <nav aria-label = "Main navigation" className = "flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-400"> {links.map((link) => (
           <Link key = {link.href} href = {link.href}>
             {link.label}
           </Link>
