@@ -15,17 +15,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistMono.variable} font-mono h-full antialiased`}
+      lang = "en"
+      className = {`${geistMono.variable} font-mono h-full antialiased`}
     >
       <body className = "min-h-full flex flex-col">
         <MovingBackground />
 
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <div className="px-6 pt-12">
+        <div className = "relative z-10 flex min-h-screen flex-col">
+          <div className = "mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-6 pt-12 md:grid-cols-{1fr_2fr] md:gap-16">
             <SiteHeader />
-          </div>
+          <div className = "min-w-0>">
           {children}
+          </div>
+          </div>
           <SocialFooter />
         </div>
       </body>
