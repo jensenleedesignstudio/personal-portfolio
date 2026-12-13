@@ -26,10 +26,10 @@ const projects = [
 export default function ProjectsPage() {
 
   return (
-    <main className = "flex flex-1 flex-col px-6 pt-6 font-mono text-sm text-stone-300">
+    <main className = "flex flex-1 flex-col px-6 md:px-0 pt-6 font-mono text-sm text-stone-300">
         <div className = "mx-auto flex w-full max-w-[580px] flex-1 flex-col">
 
-            <ul className="mx-auto mt-7 grid w-full max-w-[282px] grid-cols-1 gap-4 min-[560px]:max-w-none min-[560px]:grid-cols-2">
+            <ul className="mx-auto mt-7 md:mt-0 grid w-full max-w-[282px] grid-cols-1 gap-4 min-[560px]:max-w-none min-[560px]:grid-cols-2">
               {projects.map(({ slug, title, description }, index) => (
                 <li key={slug} className="reveal-line" style={{ animationDelay: `${0.12 * index}s` }}>
                   <Link href={`/projects/${slug}`}

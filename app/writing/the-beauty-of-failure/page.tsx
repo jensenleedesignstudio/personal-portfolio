@@ -7,12 +7,11 @@ export default function TheBeautyOfFailurePage() {
             
 
             <span className = "reveal-line" style = {{animationDelay: "0ms"}}>
-                <span className="typewriter [--typewriter-characters:14]">in progress...</span>
             </span>
 
             <span className = "reveal-line" style = {{animationDelay: "50ms"}}>
             <h1 className = "mt-4 text-sm text-stone-400">
-                in progress...
+                <span className="typewriter [--typewriter-characters:14]">in progress...</span>
             </h1>
             </span>
 
