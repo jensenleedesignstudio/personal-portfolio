@@ -49,18 +49,18 @@ export default function SiteHeader() {
       <h1 className="max-w-full text-[16.5cqw] font-medium leading-tight text-stone-50 [overflow-wrap:anywhere]">
         <Link href={active.href}>{active.label}</Link>
       </h1>
-      <div className="flow-root w-full text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100 [&_nav_a]:before:content-['_·_']">
+      <div className="flow-root w-full text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100">
         <div className="w-full max-w-[246px] max-[420px]:mb-2 @min-[420px]:float-left @min-[420px]:mr-5">
           <MusicPlayer />
-          <SocialFooter />
         </div>
-        <nav aria-label="Main navigation" className="inline [&_a:first-child]:before:content-none">
+        <nav aria-label="Main navigation" className="[&_a:not(:first-child)]:before:content-['_·_']">
           {links.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
           ))}
         </nav>
+        <SocialFooter />
       </div>
     </header>
   );
