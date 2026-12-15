@@ -19,7 +19,7 @@ export default function MyThoughtsOnUniPage() {
                 no obligations. no chores. and although it's sad to say no family. 
                 <br/><br/>
                 i've spent way too many hours exploring this old campus. more than i'd like to admit. i met so many cool "strangers?" who somehow
-                become familar faces in a week or two. and i've spent a quite a bit of time just talking and hanging out with people. 
+                become familiar faces in a week or two. and i've spent a quite a bit of time just talking and hanging out with people. 
                 the next day it hits me. there is an enormous pile of papers and work i have to do. 
                 <br/><br/>
                 tomorrow is a recurring theme.
