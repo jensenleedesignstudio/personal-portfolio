@@ -63,8 +63,6 @@ export default function MyThoughtsOnUniPage() {
             </h1>
             </span>
 
-
-
         </div>
     </main>
     )
