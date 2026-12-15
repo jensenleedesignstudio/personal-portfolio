@@ -1,5 +1,6 @@
 "use client";
 
+import MusicPlayer from "./MusicPlayer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -44,18 +45,23 @@ export default function SiteHeader() {
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
-    <header className = "flex flex-col items-start gap-3 md:sticky md:top-16 md:self-start">
-      <h1 className = "text-6xl font-medium leading-tight text-stone-50 md:text-7xl">
-        <Link href = {active.href}>{active.label}</Link>
+    <header className="@container flex min-w-0 flex-col items-start gap-3 md:sticky md:top-16 md:self-start xl:-ml-17">
+      <h1 className={`max-w-full font-medium leading-tight text-stone-50 [overflow-wrap:anywhere] ${
+        active.href === "/" ? "text-[16.5cqw]" : "text-[clamp(2rem,6vw,4.5rem)]"
+      }`}>
+        <Link href={active.href}>{active.label}</Link>
       </h1>
-
-      <nav aria-label = "Main navigation" className = "flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-lg text-stone-400">
-        {links.map((link) => (
-          <Link key = {link.href} href={link.href} className = "before:mr-2 before:content-['·'] first:before:content-none">
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="flex w-full flex-wrap items-start gap-x-5 gap-y-4">
+        <MusicPlayer />
+        <nav aria-label="Main navigation" className="flex min-w-0 flex-[1_1_11rem] flex-wrap items-baseline gap-x-2 gap-y-1 text-base text-stone-400">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href}
+              className="before:mr-2 before:content-['·'] first:before:content-none hover:text-stone-100">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
       <SocialFooter />
     </header>
   );
