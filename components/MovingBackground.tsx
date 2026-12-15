@@ -4,6 +4,40 @@ import { useEffect, useRef } from "react";
 
 const imageTransform = "perspective(1200px) var(--parallax, scale(1.2))";
 
+const twinkleMs = 2000;
+const idleIntervalMs = 100;
+const playingIntervalMs = 10;
+
+function starLayer(extra: boolean) {
+  const stars = [];
+  for (let delay = 0; delay < twinkleMs; delay += playingIntervalMs) {
+    // The always-on layer fills every tenth slot.
+    const isIdleSlot = delay % idleIntervalMs === 0;
+    if (isIdleSlot === extra) continue;
+    const index = delay / playingIntervalMs;
+    stars.push(
+      <span
+        key={delay}
+        className="sky-sparkle"
+        style={{
+          left: ((index * 61.8034 + 18) % 100) + "%",
+          top: ((index * 41.4214 + 32) % 100) + "%",
+          animationDelay: delay + "ms",
+          animationDuration: twinkleMs + "ms",
+        }}
+        onAnimationIteration={({ currentTarget }) => {
+          currentTarget.style.left = Math.random() * 100 + "%";
+          currentTarget.style.top = Math.random() * 100 + "%";
+        }}
+      />
+    );
+  }
+  return stars;
+}
+
+const idleStars = starLayer(false);
+const musicStars = starLayer(true);
+
 type Point = { x: number; y: number };
 
 // Stretch the back of the drop toward the last cursor position.
@@ -201,17 +235,8 @@ export default function MovingBackground() {
       */}
       <div className="absolute inset-0 bg-black/40" />
       <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
-        {[[18, 32], [72, 54], [40, 76], [89, 18]].map(([x, y], index) => (
-          <span
-            key={index}
-            className="sky-sparkle"
-            style={{ left: x + "%", top: y + "%", animationDelay: index * 0.5 + "s" }}
-            onAnimationIteration={({ currentTarget }) => {
-              currentTarget.style.left = Math.random() * 100 + "%";
-              currentTarget.style.top = Math.random() * 100 + "%";
-            }}
-          />
-        ))}
+        {idleStars}
+        <div className="music-stars absolute inset-0">{musicStars}</div>
       </div>
     </div>
   );

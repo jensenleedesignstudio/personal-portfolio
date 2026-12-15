@@ -20,7 +20,7 @@ const pages = [
   { href: "/writing/romantic-obsession", label: "romantic obsession" },
   { href: "/projects/pixefy-me", label: "pixefy me" },
   { href: "/projects/block-brawl", label: "block brawl" },
-  { href: "/projects/3d-liver-tumour-segmentation", label: "3d liver tumour segmentation" },
+  { href: "/projects/3d-liver-tumour-segmentation", label: "3d liver tumour model" },
   { href: "/projects/vigor-momentum", label: "vigor momentum" },
 ];
 
@@ -46,23 +46,22 @@ export default function SiteHeader() {
 
   return (
     <header className="@container flex min-w-0 flex-col items-start gap-3 md:sticky md:top-16 md:self-start xl:-ml-17">
-      <h1 className={`max-w-full font-medium leading-tight text-stone-50 [overflow-wrap:anywhere] ${
-        active.href === "/" ? "text-[16.5cqw]" : "text-[clamp(2rem,6vw,4.5rem)]"
-      }`}>
+      <h1 className="max-w-full text-[16.5cqw] font-medium leading-tight text-stone-50 [overflow-wrap:anywhere]">
         <Link href={active.href}>{active.label}</Link>
       </h1>
-      <div className="flex w-full flex-wrap items-start gap-x-5 gap-y-4">
-        <MusicPlayer />
-        <nav aria-label="Main navigation" className="flex min-w-0 flex-[1_1_11rem] flex-wrap items-baseline gap-x-2 gap-y-1 text-base text-stone-400">
+      <div className="flow-root w-full text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100 [&_nav_a]:before:content-['_·_']">
+        <div className="w-full max-w-[246px] max-[420px]:mb-2 @min-[420px]:float-left @min-[420px]:mr-5">
+          <MusicPlayer />
+          <SocialFooter />
+        </div>
+        <nav aria-label="Main navigation" className="inline [&_a:first-child]:before:content-none">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}
-              className="before:mr-2 before:content-['·'] first:before:content-none hover:text-stone-100">
+            <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
           ))}
         </nav>
       </div>
-      <SocialFooter />
     </header>
   );
 }

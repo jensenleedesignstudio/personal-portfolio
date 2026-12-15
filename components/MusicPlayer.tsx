@@ -39,7 +39,10 @@ export default function MusicPlayer() {
   function play(player: HTMLAudioElement) {
     setError(false);
     player.play().catch((reason) => {
-      if (reason.name !== "AbortError") setError(true);
+      if (reason.name !== "AbortError") {
+        setPlaying(false);
+        setError(true);
+      }
     });
   }
 
@@ -68,6 +71,7 @@ export default function MusicPlayer() {
         preload="none"
         src={`/music/${track.file}`}
         muted={muted}
+        data-music-playing={playing}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => skip(1)}

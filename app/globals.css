@@ -95,8 +95,26 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .sky-sparkle {
-    animation: sky-twinkle 2s ease-in-out infinite;
+    animation: sky-twinkle ease-in-out infinite;
   }
+}
+
+.music-stars {
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+
+.music-stars .sky-sparkle {
+  animation-play-state: paused;
+}
+
+body:has(audio[data-music-playing="true"]) .music-stars {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+
+body:has(audio[data-music-playing="true"]) .music-stars .sky-sparkle {
+  animation-play-state: running;
 }
 
 @keyframes sky-twinkle {
