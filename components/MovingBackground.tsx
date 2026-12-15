@@ -234,7 +234,9 @@ export default function MovingBackground() {
         style={{ backgroundImage: "radial-gradient(circle at var(--head-x, 0px) var(--head-y, 0px), white 0 3px, #fff3d7 5px, #ffd496cc 15px, #ffac6033 60px, transparent 180px), url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
       */}
       <div className="absolute inset-0 bg-black/40" />
-      <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
+      {/* The bottom of the sky shares the full landscape's center of rotation. */}
+      <div className="absolute inset-x-0 top-0 h-1/2 origin-bottom overflow-hidden"
+        style={{ transform: imageTransform }}>
         {idleStars}
         <div className="music-stars absolute inset-0">{musicStars}</div>
       </div>
