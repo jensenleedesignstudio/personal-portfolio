@@ -223,14 +223,14 @@ export default function MovingBackground() {
 
   return (
     <div ref={containerRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black">
-      <div className="absolute inset-0 bg-cover bg-center"
+      <div className="absolute inset-0 bg-cover bg-[position:center_0%]"
         style={{ backgroundImage: "url('/background.jpg')", transform: imageTransform }} />
       <div ref={revealRef} className="absolute inset-0" style={{ clipPath: "inset(50%)" }}>
-        <div className="absolute inset-0 bg-cover bg-center"
+        <div className="absolute inset-0 bg-cover bg-[position:center_0%]"
           style={{ backgroundImage: "url('/backgroundwebsite.png')", transform: imageTransform }} />
       </div>
       {/*
-      <div ref={streakRef} className="absolute inset-0 bg-cover bg-center"
+      <div ref={streakRef} className="absolute inset-0 bg-cover bg-[position:center_25%]"
         style={{ backgroundImage: "radial-gradient(circle at var(--head-x, 0px) var(--head-y, 0px), white 0 3px, #fff3d7 5px, #ffd496cc 15px, #ffac6033 60px, transparent 180px), url('/backgroundwebsite.png')", clipPath: "inset(50%)" }} />
       */}
       <div className="absolute inset-0 bg-black/40" />
