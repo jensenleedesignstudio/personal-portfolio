@@ -3,7 +3,7 @@
 import MusicPlayer from "./MusicPlayer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import SocialFooter from "./SocialFooter"
 
 const sections = [
@@ -27,21 +27,17 @@ const pages = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const sectionPath = "/" + pathname.split("/")[1];
-  const active =
-    pages.find((page) => page.href === pathname) ??
-    sections.find((section) => section.href === sectionPath) ??
-    sections[0];
+  const section = sections.find((item) => item.href === sectionPath) ?? sections[0];
+  const active = pages.find((page) => page.href === pathname) ?? section;
+  const [visited, setVisited] = useState([section.href]);
 
-  const [visited, setVisited] = useState([active.href]);
-
-  if (visited[visited.length - 1] !== active.href) {
-    const earlier = visited.filter((href) => href !== active.href);
-    setVisited([...earlier, active.href]);
+  if (visited[visited.length - 1] !== section.href) {
+    const earlier = visited.filter((href) => href !== section.href);
+    setVisited([...earlier, section.href]);
   }
 
-  const links = pages
-    .filter((page) => sections.includes(page) || visited.includes(page.href))
-    .filter((page) => page.href !== active.href)
+  const links = sections
+    .filter((item) => item.href !== active.href)
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
@@ -49,18 +45,21 @@ export default function SiteHeader() {
       <h1 className="max-w-full text-[16.5cqw] font-medium leading-tight text-stone-50 [overflow-wrap:anywhere]">
         <Link href={active.href}>{active.label}</Link>
       </h1>
-      <div className="flow-root w-full text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100">
-        <div className="w-full max-w-[246px] max-[420px]:mb-2 @min-[420px]:float-left @min-[420px]:mr-5">
+      <div className="flex w-full flex-wrap items-start gap-x-5 gap-y-2 text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100">
+        <div className="w-full max-w-[246px] shrink-0">
           <MusicPlayer />
         </div>
-        <nav aria-label="Main navigation" className="[&_a:not(:first-child)]:before:content-['_·_']">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <SocialFooter />
+        <div className="min-w-[min(100%,14rem)] grow basis-[max-content]">
+          <nav aria-label="Main navigation" className="flex items-center justify-between gap-x-2">
+            {links.map((link, index) => (
+              <Fragment key={link.href}>
+                {index > 0 && <span aria-hidden="true">·</span>}
+                <Link href={link.href}>{link.label}</Link>
+              </Fragment>
+            ))}
+          </nav>
+          <SocialFooter />
+        </div>
       </div>
     </header>
   );
