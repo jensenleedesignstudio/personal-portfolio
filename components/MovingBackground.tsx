@@ -164,7 +164,7 @@ export default function MovingBackground() {
       position.x += (target.x - position.x) * smoothing;
       position.y += (target.y - position.y) * smoothing;
       scene.style.setProperty("--parallax", `translate3d(${-position.x *100}px, ${-position.y * 65}px, 0)
-        rotateX(${-position.y * 5}deg) rotateY(${position.x * 6}deg) scale(1.2)`);
+        rotateX(${-position.y * 5}deg) rotateY(${position.x * 6}deg) scale(1.35)`);
 
       const age = now - lastMove;
       if (age < 800) {
