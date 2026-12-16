@@ -7,7 +7,7 @@ export default function WritingPage() {
             <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
                 
 
-                <ul className = "mt-6 md:mt-0 space-y-4">
+                <ul className = "mt-6 md:mt-0 divide-y divide-white/15 [&>li]:py-3 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
 
                     <li>
                         <span className = "reveal-line" style = {{animationDelay: "0s"}}>
