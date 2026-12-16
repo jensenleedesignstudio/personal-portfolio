@@ -46,9 +46,6 @@ export default function SiteHeader() {
         <Link href={active.href}>{active.label}</Link>
       </h1>
       <div className="flex w-full flex-wrap items-start gap-x-5 gap-y-2 text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100">
-        <div className="w-full max-w-[246px] shrink-0">
-          <MusicPlayer />
-        </div>
         <div className="min-w-[min(100%,14rem)] grow basis-[max-content]">
           <nav aria-label="Main navigation" className="flex items-center justify-center gap-x-3">
             {links.map((link, index) => (
@@ -59,6 +56,9 @@ export default function SiteHeader() {
             ))}
           </nav>
           <SocialFooter />
+        </div>
+        <div className="w-full max-w-[246px] shrink-0">
+          <MusicPlayer />
         </div>
       </div>
     </header>
