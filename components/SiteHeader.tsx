@@ -41,7 +41,7 @@ export default function SiteHeader() {
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
-    <header className="@container flex min-w-0 flex-col items-start gap-3 md:sticky md:top-16 md:self-start xl:-ml-17">
+    <header className="@container flex min-w-0 flex-col items-start gap-3 md:sticky md:top-16 md:self-start xl:-ml-15">
       <h1 className="max-w-full text-[16.5cqw] font-medium leading-tight text-stone-50 [overflow-wrap:anywhere]">
         <Link href={active.href}>{active.label}</Link>
       </h1>
