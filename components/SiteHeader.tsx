@@ -50,7 +50,7 @@ export default function SiteHeader() {
           <MusicPlayer />
         </div>
         <div className="min-w-[min(100%,14rem)] grow basis-[max-content]">
-          <nav aria-label="Main navigation" className="flex items-center justify-between gap-x-2">
+          <nav aria-label="Main navigation" className="flex items-center justify-center gap-x-3">
             {links.map((link, index) => (
               <Fragment key={link.href}>
                 {index > 0 && <span aria-hidden="true">·</span>}
