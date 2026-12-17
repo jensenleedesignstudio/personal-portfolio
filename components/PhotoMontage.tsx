@@ -38,7 +38,7 @@ export default function PhotoMontage() {
       }}>
       {photos.map((photo, i) => (
         <Image key={photo.src} src={photo.src} alt={photo.caption} fill sizes="(min-width: 768px) 450px, 90vw"
-          aria-hidden={i !== index}
+          loading={i === 0 ? "eager" : "lazy"} aria-hidden={i !== index}
           className={`object-cover motion-safe:transition-opacity motion-safe:duration-700 ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-0 flex flex-col justify-between text-white transition-opacity pointer-fine:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">

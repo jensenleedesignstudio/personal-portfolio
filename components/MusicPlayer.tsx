@@ -1,31 +1,26 @@
-"use client";
-
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
 const tracks = [
   {
-    "title": "No Other Heart",
-    "artist": "Mac DeMarco",
-    "cover": "/music/no-other-heart.jpg",
-    "url": "https://music.apple.com/us/album/no-other-heart/6789828391?i=6789828849",
-    "file": "no-other-heart.mp3"
+    title: "No Other Heart",
+    artist: "Mac DeMarco",
+    url: "https://music.apple.com/us/album/no-other-heart/6789828391?i=6789828849",
+    slug: "no-other-heart",
   },
   {
-    "title": "The Blonde",
-    "artist": "TV Girl",
-    "cover": "/music/the-blonde.jpg",
-    "url": "https://music.apple.com/us/album/the-blonde/1623929720?i=1623929728",
-    "file": "the-blonde.mp3"
+    title: "The Blonde",
+    artist: "TV Girl",
+    url: "https://music.apple.com/us/album/the-blonde/1623929720?i=1623929728",
+    slug: "the-blonde",
   },
   {
-    "title": "A Cold Play",
-    "artist": "The Kid LAROI",
-    "file": "a-cold-play.mp3",
-    "url": "https://music.apple.com/us/album/a-cold-play/1837520829?i=1837520831",
-    "cover": "/music/a-cold-play.jpg"
-  }
+    title: "A Cold Play",
+    artist: "The Kid LAROI",
+    slug: "a-cold-play",
+    url: "https://music.apple.com/us/album/a-cold-play/1837520829?i=1837520831",
+  },
 ];
 
 export default function MusicPlayer() {
@@ -33,8 +28,10 @@ export default function MusicPlayer() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
-  const track = tracks[index];
   const [muted, setMuted] = useState(false);
+
+  const track = tracks[index];
+  const source = `/music/${track.slug}`;
 
   function play(player: HTMLAudioElement) {
     setError(false);
@@ -69,7 +66,7 @@ export default function MusicPlayer() {
       <audio
         ref={audio}
         preload="none"
-        src={`/music/${track.file}`}
+        src={`${source}.mp3`}
         muted={muted}
         data-music-playing={playing}
         onPlaying={() => setPlaying(true)}
@@ -79,7 +76,7 @@ export default function MusicPlayer() {
       />
       <a href={track.url} target="_blank" rel="noopener noreferrer"
         className="hidden shrink-0 @[480px]:block" aria-label={`Open ${track.title} on Apple Music`}>
-        <Image unoptimized src={track.cover} alt="" width={48} height={48} className="rounded-md" />
+        <Image unoptimized src={`${source}.jpg`} alt="" width={48} height={48} className="rounded-md" />
       </a>
       <div className="min-w-0 flex-1">
         <div aria-live="polite" className="lowercase">

@@ -1,49 +1,14 @@
+import Project from "../Project";
 
 export default function BlockBrawlPage() {
-    return (
-        <main className = "flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
-        <div className = "mx-auto flex w-full max-w-[480px] flex-1 flex-col">
-
-            
-
-        <span className = "reveal-line" style = {{animationDelay: "0.5s"}}>
-
-        <a
-        href = "https://block-brawl-ecru.vercel.app"
-        target = "_blank"
-        rel = "noopener"
-        className="mt-4 inline-block text-stone-500 underline hover:text-stone-50"
-        >
-        website
-        </a> 
-        <span aria-hidden = "true" className = "mx-2 text-stone-500">·</span>
-        <a
-        href = "https://github.com/jensenleedesignstudio/block-brawl"
-        target = "_blank"
-        rel = "noopener"
-        className="mt-4 inline-block text-stone-500 underline hover:text-stone-50"
-        >
-        github
-        </a> 
-        
-        <h1 className = "mt-4 text-sm text-stone-400">a browser-based boxing game using mediapipe, react, and 
-            typescript to translate real-life movements into in-game punches, blocks, and dodges. integrated 
-            real-time computer vision, online multiplayer, and a reinforcement learning opponent, focusing on 
-            responsive controls and fluid gameplay.</h1>
-        </span>
-
-        <span className = "reveal-line" style = {{animationDelay: "1s"}}>
-        <iframe 
-            className = "mt-6 aspect-video w-full rounded"
-            src = "https://www.youtube.com/embed/x86mDhuBkgU?autoplay=1&mute=1&loop=1&playlist=x86mDhuBkgU&playsinline=1"
-            title = "block brawl demo"
-            allow = "autoplay"
-            allowFullScreen
-        ></iframe>
-        </span>
-
-
-        </div>
-    </main>
-    )
+  return (
+    <Project repo="block-brawl"
+      website="https://block-brawl-ecru.vercel.app"
+      video="x86mDhuBkgU" videoTitle="block brawl demo">
+      a browser-based boxing game using mediapipe, react, and
+      typescript to translate real-life movements into in-game punches, blocks, and dodges. integrated
+      real-time computer vision, online multiplayer, and a reinforcement learning opponent, focusing on
+      responsive controls and fluid gameplay.
+    </Project>
+  );
 }

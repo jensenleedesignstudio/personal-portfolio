@@ -20,37 +20,24 @@ const photoRows = [
   ],
 ];
 
-const photos = photoRows.flat();
+export default function MyThoughtsOnGamingPage() {
+  let index = 0;
 
-export default function MyThoughtsOnGamingPage() { 
   return (
-    <main className = "writing-page flex flex-1 flex-col px-6 pt-6 text-sm text-stone-300">
-        <div className = "mx-auto flex w-full max-w-[960px] flex-1 flex-col">
-        
-          <span className="typewriter [--typewriter-characters:14]">in progress...for now look at some of these:</span>
-
-            <section aria-label="Gaming screenshots" className="mt-10 flex flex-col gap-4">
-                {photoRows.map((row) => (
-                    <div key={row[0].file} className="flex flex-col gap-4 sm:flex-row">
-                        {row.map((photo) => (
-                            <figure key={photo.file} className="min-w-0 sm:basis-0" style={{ flexGrow: photo.width / photo.height }}>
-                                <Image
-                                    src={`/photos/${photo.file}`}
-                                    alt={photo.alt}
-                                    width={photo.width}
-                                    height={photo.height}
-                                    sizes={photo.sizes}
-                                    className="reveal-line h-auto w-full"
-                                    style={{ animationDelay: `${photos.indexOf(photo) * 20}ms` }}
-                                />
-                            </figure>
-                        ))}
-                    </div>
-                ))}
-            </section>
-
-
-        </div>
-    </main>
-    )
+    <div className="mx-auto flex w-full max-w-[960px] flex-col">
+      <span className="typewriter">in progress...for now look at some of these:</span>
+      <section aria-label="Gaming screenshots" className="mt-10 flex flex-col gap-4">
+        {photoRows.map(row => (
+          <div key={row[0].file} className="flex flex-col gap-4 sm:flex-row">
+            {row.map(({ file, alt, width, height, sizes }) => (
+              <figure key={file} className="min-w-0 sm:basis-0" style={{ flexGrow: width / height }}>
+                <Image src={`/photos/${file}`} alt={alt} width={width} height={height} sizes={sizes}
+                  className="reveal-line h-auto w-full" style={{ animationDelay: `${index++ * 20}ms` }} />
+              </figure>
+            ))}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
 }

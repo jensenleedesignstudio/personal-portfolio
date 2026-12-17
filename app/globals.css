@@ -6,8 +6,6 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);  
   --font-mono: var(--font-geist-mono), monospace;
 }
 
@@ -61,21 +59,16 @@ body {
   .typing-text::after {
     animation: caret-blink 1s step-end infinite;
   }
-}
 
-@keyframes caret-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* For a single monospace line, set --typewriter-characters to its character count. */
-@media (prefers-reduced-motion: no-preference) {
   .typewriter {
     display: inline-block;
     white-space: nowrap;
-    animation: typewriter-reveal var(--typewriter-duration, 1.5s)
-      steps(var(--typewriter-characters, 10), end) both;
+    animation: typewriter-reveal 1.5s steps(14, end) both;
   }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 
 @keyframes typewriter-reveal {
@@ -83,41 +76,14 @@ body {
   to { clip-path: inset(0); }
 }
 
-.sky-sparkle {
+/* Keep the brighter side of the lights behind the writing column subdued. */
+body:has(.writing-page) .moving-background::after {
+  content: "";
   position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #fff8e6;
-  box-shadow: 0 0 4px #fff3cc;
-  opacity: 0;
-}
+  inset: 0;
+  background: linear-gradient(to right, transparent 35%, rgb(0 0 0 / 0.55) 60%);
 
-@media (prefers-reduced-motion: no-preference) {
-  .sky-sparkle {
-    animation: sky-twinkle ease-in-out infinite;
+  @media (width < 48rem) {
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.55) 40%);
   }
-}
-
-.music-stars {
-  opacity: 0;
-  transition: opacity 1.5s ease-out;
-}
-
-.music-stars .sky-sparkle {
-  animation-play-state: paused;
-}
-
-body:has(audio[data-music-playing="true"]) .music-stars {
-  opacity: 1;
-  transition-duration: 250ms;
-}
-
-body:has(audio[data-music-playing="true"]) .music-stars .sky-sparkle {
-  animation-play-state: running;
-}
-
-@keyframes sky-twinkle {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 0.65; }
 }

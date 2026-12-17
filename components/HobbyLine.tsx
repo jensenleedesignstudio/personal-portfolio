@@ -55,7 +55,7 @@ export default function HobbyLine() {
   }, []);
 
   return (
-    <p className="reveal-line mt-4 leading-relaxed" style={{ animationDelay: "1.4s" }}>
+    <p className="reveal-line mt-4" style={{ animationDelay: "1.4s" }}>
       in my free time i like to{" "}
       <span aria-hidden="true" className="typing-text motion-reduce:hidden">{text}</span>
       <span className="sr-only motion-reduce:not-sr-only">{hobbies.join("; ")}.</span>
