@@ -65,7 +65,7 @@ export default function MusicPlayer() {
   }
 
   return (
-    <div role="group" aria-label="Music player" className="flex w-full max-w-[246px] items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-2 text-stone-300 backdrop-blur-sm">
+    <div role="group" aria-label="Music player" className="flex w-[36cqw] min-w-28 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-black/25 p-2 text-stone-300 backdrop-blur-sm">
       <audio
         ref={audio}
         preload="none"
@@ -78,15 +78,15 @@ export default function MusicPlayer() {
         onError={() => { setPlaying(false); setError(true); }}
       />
       <a href={track.url} target="_blank" rel="noopener noreferrer"
-        className="shrink-0" aria-label={`Open ${track.title} on Apple Music`}>
-        <Image unoptimized src={track.cover} alt="" width={72} height={72} className="rounded-md" />
+        className="hidden shrink-0 @[480px]:block" aria-label={`Open ${track.title} on Apple Music`}>
+        <Image unoptimized src={track.cover} alt="" width={48} height={48} className="rounded-md" />
       </a>
       <div className="min-w-0 flex-1">
         <div aria-live="polite" className="lowercase">
-          <p className="text-sm leading-5 text-stone-100">{track.title}</p>
-          <p className="text-xs leading-5 text-stone-400">{track.artist}</p>
+          <p className="truncate text-xs leading-4 text-stone-100">{track.title}</p>
+          <p className="sr-only">{track.artist}</p>
         </div>
-        <div className="mt-1 -ml-1 flex items-center [&_button]:grid [&_button]:size-7 [&_button]:cursor-pointer [&_button]:place-items-center [&_button:hover]:text-yellow-200">
+        <div className="-mx-1 flex items-center justify-between [&_button]:grid [&_button]:size-6 [&_button]:cursor-pointer [&_button]:place-items-center [&_button:hover]:text-yellow-200">
           <button type="button" aria-label="Previous song" onClick={() => skip(-1)}>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M2 2h2v12H2zM14 2 5 8l9 6z" />
@@ -102,7 +102,7 @@ export default function MusicPlayer() {
               <path d="M12 2h2v12h-2zM2 2l9 6-9 6z" />
             </svg>
           </button>
-          <button type="button" className="ml-auto" aria-label={muted ? "Unmute" : "Mute"}
+          <button type="button" aria-label={muted ? "Unmute" : "Mute"}
             onClick={() => setMuted(!muted)}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 9h4l5-4v14l-5-4H3z" />

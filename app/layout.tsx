@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MovingBackground from "../components/MovingBackground";
+import SocialFooter from "../components/SocialFooter";
 import SiteHeader from "../components/SiteHeader";
 
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -20,10 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className = "min-h-full flex flex-col">
         <MovingBackground />
 
-        <div className = "relative z-10 flex min-h-screen flex-col">
-          <div className = "mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-6 pt-16 md:grid-cols-2 md:gap-16">
+        <div className="relative z-10 min-h-svh">
+          <SocialFooter />
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-y-6 px-6 pt-6 pb-12 md:grid-cols-2 md:gap-x-[7%] md:gap-y-0 md:px-10 md:pt-10 md:has-[.home]:grid-rows-[auto_1fr]">
             <SiteHeader />
-            <div className = "min-w-0 md:translate-x-3">{children}</div>
+            {children}
           </div>
         </div>
       </body>

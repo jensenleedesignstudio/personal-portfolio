@@ -4,12 +4,12 @@ import MusicPlayer from "./MusicPlayer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useState } from "react";
-import SocialFooter from "./SocialFooter"
+
 
 const sections = [
-  { href: "/", label: "jensen lee" },
-  { href: "/writing", label: "writing" },
-  { href: "/projects", label: "projects" },
+  { href: "/", label: "jensen lee", color: "#fff18c" },
+  { href: "/writing", label: "writing", color: "#ffa4db" },
+  { href: "/projects", label: "projects", color: "#99efaa" },
 ];
 
 const pages = [
@@ -41,26 +41,24 @@ export default function SiteHeader() {
     .sort((a, b) => visited.indexOf(a.href) - visited.indexOf(b.href));
 
   return (
-    <header className="@container flex min-w-0 flex-col items-start gap-3 md:sticky md:top-16 md:self-start xl:-ml-15">
-      <h1 className="max-w-full text-[16.5cqw] font-medium leading-tight text-stone-50 [overflow-wrap:anywhere]">
-        <Link href={active.href}>{active.label}</Link>
-      </h1>
-      <div className="flex w-full flex-wrap items-start gap-x-5 gap-y-2 text-base leading-8 text-stone-400 [&_nav_a:hover]:text-stone-100">
-        <div className="min-w-[min(100%,14rem)] grow basis-[max-content]">
-          <nav aria-label="Main navigation" className="flex items-center justify-center gap-x-3">
-            {links.map((link, index) => (
-              <Fragment key={link.href}>
-                {index > 0 && <span aria-hidden="true">·</span>}
-                <Link href={link.href}>{link.label}</Link>
-              </Fragment>
-            ))}
-          </nav>
-          <SocialFooter />
-        </div>
-        <div className="w-full max-w-[246px] shrink-0">
-          <MusicPlayer />
-        </div>
+    <header className={`@container min-w-0 ${pathname === "/" ? "" : "md:sticky md:top-12"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/35 pb-3">
+        <h1 className="min-w-0 flex-1 text-[9cqw] @[320px]:text-[10cqw] leading-tight font-medium text-stone-50">
+          <Link href={active.href} title={active.label} className="block truncate">{active.label}</Link>
+        </h1>
+        <MusicPlayer />
       </div>
+      <nav aria-label="Main navigation" className="flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/35 py-3 text-sm text-stone-300 lg:text-base">
+        {links.map((link, index) => (
+          <Fragment key={link.href}>
+            {index > 0 && <span aria-hidden="true">·</span>}
+            <Link href={link.href} className="rounded-sm px-1 text-black transition-opacity hover:opacity-80"
+              style={{ backgroundColor: link.color }}>
+              {link.label}
+            </Link>
+          </Fragment>
+        ))}
+      </nav>
     </header>
   );
 }

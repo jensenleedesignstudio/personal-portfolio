@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-const imageTransform = "perspective(1200px) var(--parallax, scale(1.2))";
+const imageTransform = "perspective(1200px) var(--parallax, scale(1.35))";
+
+const landscape = "absolute inset-y-0 right-0 left-0 md:-left-[40%] bg-cover bg-[position:center_32%]";
 
 const twinkleMs = 2000;
 const idleIntervalMs = 100;
@@ -163,7 +165,7 @@ export default function MovingBackground() {
       const smoothing = 1 - Math.exp(-dt / 450);
       position.x += (target.x - position.x) * smoothing;
       position.y += (target.y - position.y) * smoothing;
-      scene.style.setProperty("--parallax", `translate3d(${-position.x *100}px, ${-position.y * 65}px, 0)
+      scene.style.setProperty("--parallax", `translate3d(${-position.x * Math.min(100, window.innerWidth * 0.08)}px, ${-position.y * Math.min(65, window.innerHeight * 0.08)}px, 0)
         rotateX(${-position.y * 5}deg) rotateY(${position.x * 6}deg) scale(1.35)`);
 
       const age = now - lastMove;
@@ -223,10 +225,10 @@ export default function MovingBackground() {
 
   return (
     <div ref={containerRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black">
-      <div className="absolute inset-0 bg-cover bg-[position:center_0%]"
+      <div className={landscape}
         style={{ backgroundImage: "url('/background.jpg')", transform: imageTransform }} />
       <div ref={revealRef} className="absolute inset-0" style={{ clipPath: "inset(50%)" }}>
-        <div className="absolute inset-0 bg-cover bg-[position:center_0%]"
+        <div className={landscape}
           style={{ backgroundImage: "url('/backgroundwebsite.png')", transform: imageTransform }} />
       </div>
       {/*
@@ -235,7 +237,7 @@ export default function MovingBackground() {
       */}
       <div className="absolute inset-0 bg-black/40" />
       {/* The bottom of the sky shares the full landscape's center of rotation. */}
-      <div className="absolute inset-x-0 top-0 h-1/2 origin-bottom overflow-hidden"
+      <div className="absolute left-0 md:-left-[40%] right-0 top-0 h-1/2 origin-bottom overflow-hidden"
         style={{ transform: imageTransform }}>
         {idleStars}
         <div className="music-stars absolute inset-0">{musicStars}</div>
