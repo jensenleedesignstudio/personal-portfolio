@@ -12,10 +12,26 @@ type Point = { x: number; y: number };
 const dotSpacing = 7;
 const cursorRadius = 40;
 const trailMs = 800;
+const spriteRadius = 2.4;
 
 type TrailDot = Point & { radius: number; expires: number };
 
-function dotTrail(ctx: CanvasRenderingContext2D, head: Point, dots: Map<string, TrailDot>, lastMove: number, now: number) {
+// Draw the glow once, then reuse it for every cursor dot.
+function dotSprite() {
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 32;
+  const ctx = sprite.getContext("2d")!;
+  ctx.shadowColor = "#e0c0ff";
+  ctx.shadowBlur = 3;
+  ctx.fillStyle = "#fff8ff";
+  ctx.beginPath();
+  ctx.arc(16, 16, spriteRadius, 0, Math.PI * 2);
+  ctx.fill();
+  return sprite;
+}
+
+function dotTrail(ctx: CanvasRenderingContext2D, sprite: HTMLCanvasElement, head: Point,
+  dots: Map<string, TrailDot>, lastMove: number, now: number) {
   const startX = Math.floor((head.x - cursorRadius) / dotSpacing) * dotSpacing;
   const startY = Math.floor((head.y - cursorRadius) / dotSpacing) * dotSpacing;
   for (let y = startY; y < head.y + cursorRadius; y += dotSpacing) {
@@ -48,19 +64,16 @@ function dotTrail(ctx: CanvasRenderingContext2D, head: Point, dots: Map<string, 
   }
 
   ctx.save();
-  ctx.shadowColor = "#e0c0ff";
-  ctx.shadowBlur = 3;
-  ctx.fillStyle = "#fff8ff";
   for (const [key, dot] of dots) {
     if (dot.expires <= now) {
       dots.delete(key);
       continue;
     }
     const fade = Math.min(1, (dot.expires - now) / 180);
+    const radius = dot.radius * 0.65 * Math.sqrt(fade);
+    const size = radius * sprite.width / spriteRadius;
     ctx.globalAlpha = 0.8 * fade;
-    ctx.beginPath();
-    ctx.arc(dot.x, dot.y, dot.radius * 0.65 * Math.sqrt(fade), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.drawImage(sprite, dot.x - size / 2, dot.y - size / 2, size, size);
   }
   ctx.restore();
 }
@@ -77,6 +90,7 @@ export default function MovingBackground() {
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let drawStars: ReturnType<typeof createStars>;
+    let sprite: HTMLCanvasElement;
     const target = { x: 0, y: 0 };
     const position = { x: 0, y: 0 };
     const head = { x: 0, y: 0 };
@@ -144,13 +158,13 @@ export default function MovingBackground() {
       previousFrame = now;
       const prevX = position.x;
       const prevY = position.y;
-      const ease = 1 - Math.exp(-dt / 240);
+      const ease = 1 - Math.exp(-dt / 120);
       position.x += (target.x - prevX) * ease;
       position.y += (target.y - prevY) * ease;
 
       // Accelerate into turns, then coast back to the resting zoom.
-      const velocity = Math.min(1, Math.hypot(position.x - prevX, position.y - prevY) * 650 / Math.max(dt, 1));
-      speed += (velocity - speed) * (1 - Math.exp(-dt / (velocity > speed ? 85 : 340)));
+      const velocity = Math.min(1, Math.hypot(position.x - prevX, position.y - prevY) * 325 / Math.max(dt, 1));
+      speed += (velocity - speed) * (1 - Math.exp(-dt / (velocity > speed ? 85 : 170)));
       const fade = Math.max(0, Math.min(1, (lastMove + trailMs - now) / 550));
       if (fade) {
         const follow = 1 - Math.exp(-dt / 32);
@@ -167,7 +181,7 @@ export default function MovingBackground() {
       }
       if (!player?.isConnected) player = document.querySelector<HTMLAudioElement>("audio[data-music-playing]");
       drawStars(width, height, position.x, position.y, prevX, prevY, speed, dt, player?.dataset.musicPlaying === "true");
-      if (fade) dotTrail(ctx, head, dots, lastMove, now);
+      if (fade) dotTrail(ctx, sprite, head, dots, lastMove, now);
       else if (dots.size) dots.clear();
       frame = requestAnimationFrame(animate);
     };
@@ -196,6 +210,7 @@ export default function MovingBackground() {
       previousFrame = 0;
       if (motion.matches || document.hidden) return;
       drawStars ??= createStars(ctx);
+      sprite ??= dotSprite();
       resize();
       loadWarp();
       frame = requestAnimationFrame(animate);
