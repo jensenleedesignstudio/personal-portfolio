@@ -4,8 +4,16 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const photos = [
-  { src: "/photos/times-square.png", caption: "times square at night" },
-  { src: "/photos/skyline.png", caption: "lower manhattan from the brooklyn bridge" },
+  {
+    src: "/photos/times-square.png",
+    caption: "times square at night",
+    ratio: "1292 / 1722"
+  },
+  {
+    src: "/photos/skyline.png",
+    caption: "lower manhattan from the brooklyn bridge",
+    ratio: "2296 / 1722"
+  }
 ];
 
 export default function PhotoMontage() {
@@ -26,7 +34,9 @@ export default function PhotoMontage() {
 
   return (
     <section aria-label="Photos" aria-roledescription="carousel"
-      className="group relative mx-auto aspect-[4/5] w-full max-w-[min(450px,58svh)] touch-pan-y overflow-hidden rounded-lg bg-black/40 md:col-start-2 md:row-span-2 md:row-start-1"
+      style={{ aspectRatio: photos[index].ratio }}
+      className="group relative mx-auto w-full max-w-[min(450px,58svh)] touch-pan-y overflow-hidden rounded-lg bg-black/40 md:col-start-2 
+      md:row-span-2 md:row-start-1 motion-safe:transition-[aspect-ratio] motion-safe:duration-700 motion-safe:ease-in-out md:self-center"
       onTouchStart={event => { startX.current = event.touches[0].clientX; }}
       onTouchEnd={event => {
         const distance = event.changedTouches[0].clientX - startX.current;

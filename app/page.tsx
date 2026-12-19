@@ -13,6 +13,13 @@ export default function Home() {
             university of waterloo
             <Image unoptimized loading="eager" src="/waterloo.ico" alt="" width={16} height={16} />
           </a>. i&apos;m interested in ml and full stack development. i&apos;d love to chat!
+          <br /> <br />
+          currently i&apos;m working on{" "} 
+          <span className = "inline-flex items-center gap-1 bg-blue-400 text-black">
+            forma 
+          </span>
+          . an ml pipeline that converts drawing sections into 3d architectural models and walkthroughs
+
         </p>
         <HobbyLine />
       </div>
