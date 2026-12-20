@@ -13,6 +13,56 @@ const photos = [
     src: "/photos/skyline.png",
     caption: "lower manhattan from the brooklyn bridge",
     ratio: "2296 / 1722"
+  },
+  {
+    src: "/photos/japanesetemple.jpg",
+    caption: "sensoji temple lit up at night",
+    ratio: "153 / 204"
+  },
+  {
+    src: "/photos/jenseninstarrynight.jpg",
+    caption: "cottage country under the stars by the water",
+    ratio: "1292 / 1722"
+  },
+  {
+    src: "/photos/riverdalehill.jpg",
+    caption: "the toronto skyline from riverdale hill",
+    ratio: "1292 / 1722"
+  },
+  {
+    src: "/photos/sunreflection.jpg",
+    caption: "sunbeams breaking through clouds over fmp",
+    ratio: "2296 / 1722"
+  },
+  {
+    src: "/photos/handinglowinglight.jpg",
+    caption: "reaching into a burst of colour at teamlabs",
+    ratio: "1292 / 1722"
+  },
+  {
+    src: "/photos/centralparktowers.jpg",
+    caption: "skyscrapers above central park",
+    ratio: "2296 / 1722"
+  },
+  {
+    src: "/photos/lonelymoononhouse.jpg",
+    caption: "moonlight over a single lit window",
+    ratio: "1292 / 1722"
+  },
+  {
+    src: "/photos/japanharajuku.jpg",
+    caption: "blue skies over harajuku",
+    ratio: "152 / 203"
+  },
+  {
+    src: "/photos/suitsinknox.jpg",
+    caption: "all dressed up at knox",
+    ratio: "2296 / 1722"
+  },
+  {
+    src: "/photos/teamlabslightfall.jpg",
+    caption: "a curtain of violet lights at teamlab",
+    ratio: "1292 / 1722"
   }
 ];
 
