@@ -22,12 +22,13 @@ export default function SiteHeader({ titles }: { titles: Record<string, string> 
     setOrder([...order.filter(item => item.href !== section.href), section]);
   }
   const links = order.filter(item => item.href !== active.href);
+  const sticky = pathname !== "/" && !pathname.startsWith("/projects/");
 
   return (
-    <header className={`@container min-w-0 md:pt-[clamp(2rem,8svh,6rem)] ${pathname === "/" ? "" : "md:sticky md:top-12"}`}>
+    <header className={`@container min-w-0 md:pt-[clamp(2rem,8svh,6rem)] ${sticky ? "md:sticky md:top-12" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/35 pb-3">
         <h1 className="min-w-0 flex-1 text-[9cqw] @[320px]:text-[10cqw] leading-tight font-medium text-stone-50">
-          <Link href={active.href} title={active.label} className="block truncate">{active.label}</Link>
+          <Link href={active.href} title={active.label} className="block">{active.label}</Link>
         </h1>
         <MusicPlayer />
       </div>
