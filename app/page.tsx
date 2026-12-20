@@ -9,19 +9,19 @@ export default function Home() {
         <p className="reveal-line" style={{ animationDelay: "0.8s" }}>
           hi! i&apos;m currently studying biomedical engineering at the{" "}
           <a href="https://uwaterloo.ca/biomedical-engineering/" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 bg-yellow-200 text-black hover:underline">
+            className="inline-flex items-center gap-1 rounded-sm bg-yellow-200 text-black hover:underline">
             university of waterloo
             <Image unoptimized loading="eager" src="/waterloo.ico" alt="" width={16} height={16} />
           </a>. i&apos;m interested in ml and full stack development.
           <br /> <br />
           currently i&apos;m working on{" "} 
-          <span className = "inline-flex items-center gap-1 bg-blue-400 text-black">
+          <span className = "inline-flex items-center gap-1 rounded-sm bg-blue-400 text-black">
             forma 
           </span>
           . an ml pipeline that converts drawing sections into 3d architectural models and walkthroughs.
           <br /> <br />
           looking for{" "}
-          <span className = "inline-flex items-center gap-1 bg-orange-300 text-black">
+          <span className = "inline-flex items-center gap-1 rounded-sm bg-orange-300 text-black">
           summer 2027 internships
           </span>
           . i&apos;d love to chat!
