@@ -62,7 +62,7 @@ export default function MusicPlayer() {
   }
 
   return (
-    <div role="group" aria-label="Music player" className="flex w-[36cqw] min-w-28 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-black/25 p-2 text-stone-300 backdrop-blur-sm">
+    <div role="group" aria-label="Music player" className="flex w-[36cqw] min-w-28 shrink-0 self-end items-center gap-2 rounded-lg border border-white/10 bg-black/25 p-2 text-stone-300 backdrop-blur-sm">
       <audio
         ref={audio}
         preload="none"
