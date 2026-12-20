@@ -23,7 +23,7 @@ export default function Project({ repo, website, video, videoTitle, children }: 
         </a>
         <p className="mt-4 text-stone-400">{children}</p>
       </div>
-      <div className="reveal-line min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:self-center" style={{ animationDelay: "1s" }}>
+      <div className="reveal-line min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:self-start md:pt-[clamp(2rem,8svh,6rem)]" style={{ animationDelay: "1s" }}>
         <iframe className="block aspect-video w-full rounded"
           src={`https://www.youtube.com/embed/${video}?autoplay=1&mute=1&loop=1&playlist=${video}&playsinline=1`}
           title={videoTitle} allow="autoplay" allowFullScreen />
