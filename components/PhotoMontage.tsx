@@ -17,7 +17,7 @@ const photos = [
   {
     src: "/photos/japanesetemple.jpg",
     caption: "sensoji temple lit up at night",
-    ratio: "153 / 204"
+    ratio: "1292 / 1722"
   },
   {
     src: "/photos/jenseninstarrynight.jpg",
@@ -52,7 +52,7 @@ const photos = [
   {
     src: "/photos/japanharajuku.jpg",
     caption: "blue skies over harajuku",
-    ratio: "152 / 203"
+    ratio: "1292 / 1722"
   },
   {
     src: "/photos/suitsinknox.jpg",
