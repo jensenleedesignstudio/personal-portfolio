@@ -6,62 +6,62 @@ import { useEffect, useRef, useState } from "react";
 const photos = [
   {
     src: "/photos/times-square.png",
-    caption: "times square at night",
+    caption: "times square",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/skyline.png",
-    caption: "lower manhattan from the brooklyn bridge",
+    caption: "brooklyn bridge",
     ratio: "2296 / 1722"
   },
   {
     src: "/photos/japanesetemple.jpg",
-    caption: "sensoji temple lit up at night",
+    caption: "sensoji temple",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/jenseninstarrynight.jpg",
-    caption: "cottage country under the stars by the water",
+    caption: "cottage",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/riverdalehill.jpg",
-    caption: "the toronto skyline from riverdale hill",
+    caption: "riverdale park",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/sunreflection.jpg",
-    caption: "sunbeams breaking through clouds over fmp",
+    caption: "fmp",
     ratio: "2296 / 1722"
   },
   {
     src: "/photos/handinglowinglight.jpg",
-    caption: "reaching into a burst of colour at teamlabs",
+    caption: "teamlabs, japan",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/centralparktowers.jpg",
-    caption: "skyscrapers above central park",
+    caption: "central park",
     ratio: "2296 / 1722"
   },
   {
     src: "/photos/lonelymoononhouse.jpg",
-    caption: "moonlight over a single lit window",
+    caption: "house",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/japanharajuku.jpg",
-    caption: "blue skies over harajuku",
+    caption: "harajuku",
     ratio: "1292 / 1722"
   },
   {
     src: "/photos/suitsinknox.jpg",
-    caption: "all dressed up at knox",
+    caption: "knox",
     ratio: "2296 / 1722"
   },
   {
     src: "/photos/teamlabslightfall.jpg",
-    caption: "a curtain of violet lights at teamlab",
+    caption: "teamlab, japan",
     ratio: "1292 / 1722"
   }
 ];
