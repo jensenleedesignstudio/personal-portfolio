@@ -87,3 +87,59 @@ body:has(.writing-page) .moving-background::after {
     background: linear-gradient(transparent, rgb(0 0 0 / 0.55) 40%);
   }
 }
+
+.guest-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.guestbook [data-turn] {
+  --turn: 560ms cubic-bezier(.42, 0, .35, 1) var(--direction, normal) both;
+}
+
+.guestbook [data-turn="back"] {
+  --direction: reverse;
+}
+
+/* Only lift the paper between the rings and the coloured tabs. */
+.guest-sheet.turning {
+  z-index: 1;
+  pointer-events: none;
+  background: url("/guestbook.webp") center / 100% 100%;
+  clip-path: inset(1.5% 6% 1.5% 12% round 0 3% 3% 0);
+  transform-origin: 12% 50%;
+  animation: turn-sheet var(--turn);
+}
+
+.guest-sheet.turning::after,
+[data-turn] .guest-sheet:not(.turning)::after {
+  content: "";
+  position: absolute;
+  inset: 1.5% 6% 1.5% 12%;
+  pointer-events: none;
+  background: linear-gradient(90deg, #09041188, transparent 35%, #ffe6e833 75%, #11081788);
+  animation: paper-light var(--turn);
+}
+
+[data-turn] .guest-sheet:not(.turning)::after {
+  transform-origin: left;
+  background: linear-gradient(90deg, #100819cc 65%, transparent);
+  animation-name: paper-shadow;
+}
+
+@keyframes turn-sheet {
+  from { transform: perspective(2400px) rotateY(0) scaleY(1); }
+  85% { opacity: 1; }
+  to { transform: perspective(2400px) rotateY(-90deg) scaleY(.92); opacity: 0; }
+}
+
+@keyframes paper-light {
+  from { opacity: 0; transform: translateX(25%); }
+  to { opacity: 1; transform: translateX(-20%); }
+}
+
+@keyframes paper-shadow {
+  from { opacity: 0; }
+  50% { opacity: .85; transform: scaleX(.96); }
+  to { opacity: 0; transform: scaleX(0); }
+}
