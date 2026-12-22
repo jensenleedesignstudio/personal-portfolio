@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Sketch, { Ink, type Stroke } from "./Sketch";
+import confetti from "canvas-confetti";
 
 const rule = "linear-gradient(#fff2 1px, transparent 1px)";
 const papers = [
@@ -80,7 +81,22 @@ export default function GuestbookPage() {
       }
       setCount(data.count);
       setSaved({ page: data.count, entry });
-      setStatus("signed! your page is now public.");
+      setStatus("");
+
+      confetti({
+        particleCount: 65,
+        spread: 100,
+        startVelocity: 28,
+        gravity: 0.7,
+        ticks: 120,
+        scalar: 0.85,
+        shapes: ["star", "circle"],
+        colors: ["#fff5e5", "#fff18c", "#ffa4db", "#99efaa", "#a2bdfa"],
+        origin: { x: 0.75, y: 0.7 },
+        disableForReducedMotion: true,
+      });
+
+      
       setName("");
       setNote("");
       setStrokes([]);
