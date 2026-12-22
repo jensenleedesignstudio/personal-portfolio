@@ -116,13 +116,6 @@ export default function GuestbookPage() {
     <main className="guestbook flex min-w-0 flex-col gap-8 md:contents">
       <div className="text-sm leading-relaxed text-stone-200 md:col-start-1 md:row-start-2 md:pt-6 lg:text-[15px]">
         <p>leave a note, a doodle, or a song i should hear.</p>
-        <div className="mt-4 flex items-center gap-4 text-sm">
-          <button type="button" aria-label="Previous page" disabled={busy || page === 1}
-            onClick={() => openPage(page - 1)} className="cursor-pointer py-2 disabled:opacity-40">←</button>
-          <span>{count} signed {count === 1 ? "page" : "pages"}</span>
-          <button type="button" aria-label="Next page" disabled={busy || !saved}
-            onClick={() => openPage(page + 1)} className="cursor-pointer py-2 disabled:opacity-40">→</button>
-        </div>
         <p role="status" className="text-sm">{status}</p>
       </div>
 
@@ -131,11 +124,18 @@ export default function GuestbookPage() {
           className="pointer-events-none w-full drop-shadow-[5px_18px_20px_#1807108c] select-none" />
 
         <div inert={busy} className="absolute left-[14%] top-[7%] right-[10.6%] bottom-[6.3%] @container flex flex-col gap-3">
-          <div className="flex items-baseline justify-between text-stone-200">
+          <div className="grid grid-cols-2 items-baseline text-stone-200">
             <input aria-label={saved ? "Signed by" : "Your name"} value={saved?.entry.name ?? name}
               onChange={event => setName(event.target.value)} readOnly={readOnly} placeholder="your name" maxLength={32}
-              className="w-1/2 border-b border-white/35 pb-1 placeholder:text-stone-300 focus:border-white focus:outline-none" />
-            <span className="text-xs">no. {String(page).padStart(2, "0")}</span>
+              className="w-full border-b border-white/35 pb-1 placeholder:text-stone-300 focus:border-white focus:outline-none" />
+            <span className="justify-self-end text-xs">no. {String(page).padStart(2, "0")}</span>
+            <div role="group" aria-label="Browse signed pages" className="col-span-2 flex items-center justify-self-end gap-1 text-xs">
+              <button type="button" aria-label="Previous page" disabled={busy || page === 1}
+                onClick={() => openPage(page - 1)} className="size-7 cursor-pointer rounded hover:enabled:bg-white/10 disabled:cursor-default disabled:opacity-40">←</button>
+              <span>{count} signed {count === 1 ? "page" : "pages"}</span>
+              <button type="button" aria-label="Next page" disabled={busy || !saved}
+                onClick={() => openPage(page + 1)} className="size-7 cursor-pointer rounded hover:enabled:bg-white/10 disabled:cursor-default disabled:opacity-40">→</button>
+            </div>
           </div>
           <div className="relative mb-24 min-h-0 flex-1 bg-[size:28px_28px] @[346px]:mb-14"
             style={{ backgroundImage: current.background }}>
