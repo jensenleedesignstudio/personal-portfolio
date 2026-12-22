@@ -9,10 +9,17 @@ const tools = [
   { name: "eraser", icon: "M7 21l-5-5L14 3l8 7-11 11M7 10l7 7M7 21h14" },
 ];
 
+export function Ink({ strokes }: { strokes: Stroke[] }) {
+  return strokes.map(({ color, points }, i) => (
+    <polyline key={i} data-stroke={i} points={points} fill="none" stroke={color}
+      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  ));
+}
+
 type SketchProps = {
   strokes: Stroke[];
   onChange: React.Dispatch<React.SetStateAction<Stroke[]>>;
-  children?: React.ReactNode;
+  children: React.ReactNode;
 };
 
 export default function Sketch({ strokes, onChange, children }: SketchProps) {
@@ -68,10 +75,7 @@ export default function Sketch({ strokes, onChange, children }: SketchProps) {
         className={`absolute inset-0 size-full touch-none ${tool === "type" ? "pointer-events-none" : "cursor-crosshair"}`}
         onPointerDown={draw} onPointerMove={draw}
         onLostPointerCapture={() => { active.current = null; }}>
-        {strokes.map(({ color, points }, i) => (
-          <polyline key={i} data-stroke={i} points={points} fill="none" stroke={color}
-            strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        ))}
+        <Ink strokes={strokes} />
       </svg>
 
       <div role="group" aria-label="Drawing tools"
@@ -90,22 +94,26 @@ export default function Sketch({ strokes, onChange, children }: SketchProps) {
           {colors.map((ink, i) => (
             <button key={ink} type="button" aria-label={["cream", "yellow", "pink", "mint", "blue"][i]}
               aria-pressed={ink === color} onClick={() => { setColor(ink); setTool("pen"); }}
-              className="grid h-8 w-6 place-items-center rounded-full aria-pressed:[&>span]:outline aria-pressed:[&>span]:outline-offset-2 @[350px]:w-7">
+              className="grid h-8 w-6 place-items-center rounded-full aria-pressed:[&>span]:outline aria-pressed:[&>span]:outline-offset-2">
               <span className="size-3.5 rounded-full" style={{ backgroundColor: ink }} />
             </button>
           ))}
         </div>
-        <div className="flex w-full items-center justify-between gap-1 @[320px]:w-auto @[350px]:gap-3">
+        <div className="flex w-full items-center justify-between gap-1 @[346px]:w-auto">
           <button type="button" aria-label="Undo drawing" title="undo" className="grid size-7 place-items-center rounded"
             onClick={() => { const previous = history.current.pop(); if (previous) onChange(previous); }}>
             <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.7" aria-hidden="true">
               <path d="M9 14L3 8l6-6M3 8h12a6 6 0 1 1 0 12H9" />
             </svg>
           </button>
-          {children ?? (
-            <button type="button" className="rounded px-2 py-1 text-xs"
-              onClick={() => { remember(); onChange([]); }}>clear ink</button>
-          )}
+          <button type="button" aria-label="Clear ink" title="clear ink" disabled={!strokes.length}
+            className="grid size-7 place-items-center rounded disabled:opacity-40"
+            onClick={() => { remember(); onChange([]); }}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+            </svg>
+          </button>
+          {children}
         </div>
       </div>
     </>
