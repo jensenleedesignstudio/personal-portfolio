@@ -62,7 +62,7 @@ body {
 
   .typewriter {
     display: inline-block;
-    white-space: nowrap;
+    max-width: 100%;
     animation: typewriter-reveal 1.5s steps(14, end) both;
   }
 }

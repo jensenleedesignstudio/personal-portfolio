@@ -18,7 +18,7 @@ export const projects = [
   {
     slug: "vigor-momentum",
     title: "vigor momentum",
-    description: "an all-in-one fitness tracking application using large data structures and algorithims",
+    description: "an all-in-one fitness tracking application using large data structures and algorithms",
   },
 ];
 
@@ -26,6 +26,7 @@ export const posts = [
   {
     slug: "the-beauty-of-failure",
     title: "the beauty of failure",
+    status: "coming soon",
     date: "2026-12-15",
     description: "accepting failure, living with failure, thriving with failure",
   },
@@ -38,6 +39,7 @@ export const posts = [
   {
     slug: "my-thoughts-on-gaming",
     title: "my thoughts on gaming",
+    status: "preview",
     date: "2026-11-10",
     description: "a reflection on gaming and its impact on my life",
   },

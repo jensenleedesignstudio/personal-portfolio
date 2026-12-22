@@ -25,7 +25,7 @@ export default function MyThoughtsOnGamingPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-[960px] flex-col">
-      <span className="typewriter">in progress...for now look at some of these:</span>
+      <span className="typewriter">a few screenshots while i finish writing.</span>
       <section aria-label="Gaming screenshots" className="mt-10 flex flex-col gap-4">
         {photoRows.map(row => (
           <div key={row[0].file} className="flex flex-col gap-4 sm:flex-row">
