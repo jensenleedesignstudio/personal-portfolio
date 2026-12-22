@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="relative z-10 min-h-svh">
           <SocialFooter />
           <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-y-6 px-6 pt-6 pb-12 md:grid-cols-2 
-          md:gap-x-[7%] md:gap-y-0 md:px-10 md:pt-30 md:has-[.home]:grid-rows-[auto_1fr] md:has-[.home]:min-h-[85svh]">
+          md:gap-x-[7%] md:gap-y-0 md:px-10 md:pt-30 md:has-[.home,.guestbook]:grid-rows-[auto_1fr] md:has-[.home]:min-h-[85svh]">
             <SiteHeader titles={pageTitles} />
             {children}
           </div>

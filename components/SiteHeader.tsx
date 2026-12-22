@@ -9,6 +9,7 @@ const sections = [
   { href: "/", label: "jensen lee", color: "#fff18c" },
   { href: "/writing", label: "writing", color: "#ffa4db" },
   { href: "/projects", label: "projects", color: "#99efaa" },
+  { href: "/guestbook", label: "guestbook", color: "#c4b5fd" },
 ];
 
 function titleLines(title: string) {
@@ -35,7 +36,7 @@ export default function SiteHeader({ titles }: { titles: Record<string, string> 
     setOrder([...order.filter(item => item.href !== section.href), section]);
   }
   const links = order.filter(item => item.href !== active.href);
-  const sticky = pathname !== "/" && !pathname.startsWith("/projects/");
+  const sticky = pathname !== "/" && pathname !== "/guestbook" && !pathname.startsWith("/projects/");
 
   return (
     <header className={`@container min-w-0 md:pt-[clamp(2rem,8svh,6rem)] ${sticky ? "md:sticky md:top-12" : ""}`}>
