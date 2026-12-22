@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Sketch, { type Stroke } from "./Sketch";
 
 const rule = "linear-gradient(#fff2 1px, transparent 1px)";
 const papers = [
@@ -12,11 +13,12 @@ const papers = [
 
 export default function GuestbookPage() {
   const [paper, setPaper] = useState(papers[2]);
+  const [strokes, setStrokes] = useState<Stroke[]>([]);
 
   return (
     <main className="guestbook flex min-w-0 flex-col gap-8 md:contents">
       <div className="text-sm leading-relaxed text-stone-200 md:col-start-1 md:row-start-2 md:pt-6 lg:text-[15px]">
-        <p>leave a note or a song i should hear.</p>
+        <p>leave a note, a doodle, or a song i should hear.</p>
         <p className="mt-2 text-xs text-stone-300">draft only · notes aren&apos;t saved yet</p>
       </div>
 
@@ -24,15 +26,18 @@ export default function GuestbookPage() {
         <Image src="/guestbook.webp" alt="" width={1157} height={1360} unoptimized loading="eager"
           className="pointer-events-none w-full drop-shadow-[5px_18px_20px_#1807108c] select-none" />
 
-        <div className="absolute left-[14%] top-[7%] right-[10.6%] bottom-[6.3%] flex flex-col gap-3">
+        <div className="absolute left-[14%] top-[7%] right-[10.6%] bottom-[6.3%] @container flex flex-col gap-3">
           <div className="flex items-baseline justify-between text-stone-200">
             <input aria-label="Your name" placeholder="your name" maxLength={32}
               className="w-1/2 border-b border-white/35 pb-1 placeholder:text-stone-300 focus:border-white focus:outline-none" />
             <span className="text-xs">no. 01</span>
           </div>
-          <textarea aria-label="Your note" maxLength={500}
-            className="min-h-0 flex-1 resize-none bg-[size:28px_28px] leading-7 focus-visible:outline-1 focus-visible:outline-white/35"
-            style={{ backgroundImage: paper.background }} />
+          <div className="relative mb-24 min-h-0 flex-1 bg-[size:28px_28px] @[320px]:mb-14"
+            style={{ backgroundImage: paper.background }}>
+            <textarea aria-label="Your note" maxLength={500}
+              className="size-full resize-none leading-7 focus-visible:outline-1 focus-visible:outline-white/35" />
+            <Sketch strokes={strokes} onChange={setStrokes} />
+          </div>
         </div>
 
         <div role="group" aria-label="Paper style" className="absolute top-[9.5%] left-[96.7%] flex h-[24.5%] w-8 -translate-x-1/2 flex-col text-stone-900">
