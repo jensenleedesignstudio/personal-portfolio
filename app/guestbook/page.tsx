@@ -100,7 +100,6 @@ export default function GuestbookPage() {
     <main className="guestbook flex min-w-0 flex-col gap-8 md:contents">
       <div className="text-sm leading-relaxed text-stone-200 md:col-start-1 md:row-start-2 md:pt-6 lg:text-[15px]">
         <p>leave a note, a doodle, or a song i should hear.</p>
-        <p className="mt-2 text-xs text-stone-200">everyone can see signed pages.</p>
         <div className="mt-4 flex items-center gap-4 text-sm">
           <button type="button" aria-label="Previous page" disabled={busy || page === 1}
             onClick={() => openPage(page - 1)} className="cursor-pointer py-2 disabled:opacity-40">←</button>
