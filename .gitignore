@@ -42,3 +42,4 @@ next-env.d.ts
 
 # Guestbook development entries
 .guestbook.local.jsonl
+.guestbook.local.jsonl.tmp

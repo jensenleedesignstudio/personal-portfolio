@@ -12,7 +12,7 @@ const papers = [
   { name: "blank", background: "none", icon: "M4 3h16v18H4z" },
 ];
 
-type Entry = { name: string; note: string; paper: string; strokes: Stroke[] };
+type Entry = { name: string; note: string; paper: string; strokes: Stroke[]; removed?: boolean };
 
 type SavedPage = { page: number; entry: Entry } | null;
 
@@ -21,6 +21,7 @@ export default function GuestbookPage() {
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
   const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [admin, setAdmin] = useState(false);
   const [count, setCount] = useState(0);
   const [saved, setSaved] = useState<SavedPage>(null);
   const [turn, setTurn] = useState<{ previous: SavedPage; backwards: boolean } | null>(null);
@@ -34,6 +35,7 @@ export default function GuestbookPage() {
         const response = await fetch("/api/guestbook", { signal: controller.signal });
         if (!response.ok) throw new Error();
         const data = await response.json();
+        setAdmin(data.admin);
         setCount(previous => Math.max(previous, data.count));
       } catch {
         if (!controller.signal.aborted) setStatus("couldn’t load the guestbook.");
@@ -66,10 +68,46 @@ export default function GuestbookPage() {
       const response = await fetch(`/api/guestbook?page=${page}`);
       const data = await response.json();
       if (!response.ok || !data.entry) throw new Error();
+      setAdmin(data.admin);
       setCount(data.count);
       showPage({ page, entry: data.entry });
     } catch {
       setStatus("couldn’t load that page. try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deletePage(page: number) {
+    if (!window.confirm(`Permanently delete the name, note and drawing on page ${page}? This can’t be undone.`)) return;
+    setBusy(true);
+    setStatus("");
+    try {
+      const response = await fetch(`/api/guestbook?page=${page}`, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 403) setAdmin(false);
+        setStatus(data.error);
+        return;
+      }
+      setSaved({ page, entry: data.entry });
+      setStatus("page deleted.");
+    } catch {
+      setStatus("couldn’t confirm deletion. refresh to check.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function signOut() {
+    setBusy(true);
+    try {
+      const response = await fetch("/guestbook/admin", { method: "DELETE" });
+      if (!response.ok) throw new Error();
+      setAdmin(false);
+      setStatus("signed out.");
+    } catch {
+      setStatus("couldn’t sign out. try again.");
     } finally {
       setBusy(false);
     }
@@ -137,7 +175,7 @@ export default function GuestbookPage() {
         <div inert={locked} className="absolute left-[14%] top-[7%] right-[10.6%] bottom-[6.3%] @container flex flex-col gap-3">
           <div className="grid grid-cols-2 items-baseline text-stone-200">
             <input aria-label={view ? "Signed by" : "Your name"} value={view?.entry.name ?? name}
-              onChange={event => setName(event.target.value)} readOnly={readOnly} placeholder="your name" maxLength={32}
+              onChange={event => setName(event.target.value)} readOnly={readOnly} placeholder={view?.entry.removed ? "" : "your name"} maxLength={32}
               className="w-full border-b border-white/35 pb-1 placeholder:text-stone-300 focus:border-white focus:outline-none" />
             <span className="justify-self-end text-xs">no. {String(page).padStart(2, "0")}</span>
             <div role="group" aria-label="Browse signed pages" className="col-span-2 flex items-center justify-self-end gap-1 text-xs">
@@ -150,15 +188,31 @@ export default function GuestbookPage() {
           </div>
           <div className="relative mb-24 min-h-0 flex-1 bg-[size:28px_28px] @[346px]:mb-14"
             style={{ backgroundImage: paperFor(view).background }}>
-            <textarea aria-label={view ? "Guest note" : "Your note"} maxLength={500}
-              value={view?.entry.note ?? note} onChange={event => setNote(event.target.value)} readOnly={readOnly}
-              className="size-full resize-none leading-7 focus-visible:outline-1 focus-visible:outline-white/35" />
+            {view?.entry.removed ? (
+              <p className="grid h-full place-items-center text-center text-xs italic text-stone-400">
+                this page has been torn out.
+              </p>
+            ) : (
+              <textarea aria-label={view ? "Guest note" : "Your note"} maxLength={500}
+                value={view?.entry.note ?? note} onChange={event => setNote(event.target.value)} readOnly={readOnly}
+                className="size-full resize-none leading-7 focus-visible:outline-1 focus-visible:outline-white/35" />
+            )}
             {view ? (
               <>
                 <svg viewBox="0 0 360 400" preserveAspectRatio="none" aria-label="Guest drawing" className="pointer-events-none absolute inset-0 size-full">
                   <Ink strokes={view.entry.strokes} />
                 </svg>
                 <div className="absolute top-full mt-2 flex w-full justify-end border-t border-white/20 pt-2">
+                  {admin && !view.entry.removed && (
+                    <button type="button" aria-label={`Delete page ${page}`} title="delete page" disabled={locked}
+                      onClick={() => deletePage(page)}
+                      className="mr-auto grid size-8 cursor-pointer place-items-center rounded text-pink-200 hover:bg-white/10">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+                      </svg>
+                    </button>
+                  )}
                   <button type="button" className="cursor-pointer py-1 text-sm hover:underline" disabled={locked}
                     onClick={() => openPage(count + 1)}>back to my page →</button>
                 </div>
@@ -182,6 +236,11 @@ export default function GuestbookPage() {
     <main className="guestbook flex min-w-0 flex-col gap-8 md:contents">
       <div className="text-sm leading-relaxed text-stone-200 md:col-start-1 md:row-start-2 md:pt-6 lg:text-[15px]">
         <p>leave a note, a doodle, or a song i should hear.</p>
+        {admin && (
+          <p className="mt-3 text-xs text-pink-200">
+            admin · <button type="button" onClick={signOut} disabled={locked} className="cursor-pointer underline">sign out</button>
+          </p>
+        )}
         <p role="status" className="text-sm">{status}</p>
       </div>
 

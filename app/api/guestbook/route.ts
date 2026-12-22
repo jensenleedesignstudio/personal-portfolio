@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { appendFile, readFile } from "node:fs/promises";
+import { appendFileSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { isAdmin } from "../../guestbook/admin/session";
 import type { Stroke } from "../../guestbook/Sketch";
 
 const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -24,9 +25,9 @@ async function redis(...args: (string | number)[]) {
 }
 
 // Keep development entries on this server. Production always uses shared storage.
-async function localPages() {
+function localPages() {
   try {
-    return (await readFile(file, "utf8")).trim().split("\n").filter(Boolean);
+    return readFileSync(file, "utf8").trim().split("\n").filter(Boolean);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
@@ -41,12 +42,12 @@ export async function GET(request: Request) {
   const page = Number(new URL(request.url).searchParams.get("page"));
   if (!Number.isSafeInteger(page) || page < 0) return fail("invalid page", 400);
   try {
-    const pages = local ? await localPages() : null;
+    const pages = local ? localPages() : null;
     const count = pages ? pages.length : await redis("LLEN", key);
     if (page > count) return fail("page not found", 404);
     const entry = page === 0 ? null : pages ? pages[page - 1] : await redis("LINDEX", key, page - 1);
-    return Response.json({ count, entry: entry ? JSON.parse(entry) : null }, {
-      headers: { "Cache-Control": "no-store" },
+    return Response.json({ count, admin: await isAdmin(), entry: entry ? JSON.parse(entry) : null }, {
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch {
     return fail("guestbook unavailable", 503);
@@ -85,8 +86,8 @@ export async function POST(request: Request) {
 
   try {
     if (local) {
-      await appendFile(file, entry + "\n");
-      return Response.json({ count: (await localPages()).length }, { status: 201 });
+      appendFileSync(file, entry + "\n");
+      return Response.json({ count: localPages().length }, { status: 201 });
     }
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
     const visitor = createHash("sha256").update(ip).digest("hex");
@@ -96,5 +97,31 @@ export async function POST(request: Request) {
     return Response.json({ count }, { status: 201 });
   } catch {
     return fail("couldn’t save your page. try again later.", 503);
+  }
+}
+
+export async function DELETE(request: Request) {
+  if (request.headers.get("sec-fetch-site") !== "same-origin" || !await isAdmin()) {
+    return fail("owner sign-in required", 403);
+  }
+  const page = Number(new URL(request.url).searchParams.get("page"));
+  if (!Number.isSafeInteger(page) || page < 1) return fail("invalid page", 400);
+
+  // Overwrite the entire entry so other page numbers never shift.
+  const entry = { removed: true, name: "", note: "", strokes: [], paper: "blank" };
+  try {
+    if (local) {
+      const pages = localPages();
+      if (page > pages.length) return fail("page not found", 404);
+      pages[page - 1] = JSON.stringify(entry);
+      writeFileSync(file + ".tmp", pages.join("\n") + "\n", { mode: 0o600 });
+      renameSync(file + ".tmp", file);
+    } else {
+      if (page > await redis("LLEN", key)) return fail("page not found", 404);
+      await redis("LSET", key, page - 1, JSON.stringify(entry));
+    }
+    return Response.json({ entry });
+  } catch {
+    return fail("couldn’t delete this page. try again later.", 503);
   }
 }
