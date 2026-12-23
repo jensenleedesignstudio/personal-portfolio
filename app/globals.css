@@ -186,3 +186,16 @@ body:has(.writing-page) .moving-background::after {
   75% { opacity: .7; transform: scaleX(.56); }
   100% { opacity: 0; transform: scaleX(0); }
 }
+
+html:has(.guest-gallery[open]) {
+  overflow: hidden;
+}
+
+@keyframes page-zoom {
+  from { opacity: 0; transform: scale(.9) rotate(-2deg); }
+}
+
+.guest-gallery button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 2px;
+}

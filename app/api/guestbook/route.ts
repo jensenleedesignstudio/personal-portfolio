@@ -39,11 +39,25 @@ function fail(error: string, status: number) {
 }
 
 export async function GET(request: Request) {
-  const page = Number(new URL(request.url).searchParams.get("page"));
+  const params = new URL(request.url).searchParams;
+  const page = Number(params.get("page"));
+  const gallery = params.get("gallery");
   if (!Number.isSafeInteger(page) || page < 0) return fail("invalid page", 400);
   try {
     const pages = local ? localPages() : null;
     const count = pages ? pages.length : await redis("LLEN", key);
+
+    // Read a bounded range by page number so new signatures don't shift older batches.
+    if (gallery !== null) {
+      const end = gallery === "latest" ? count : Number(gallery);
+      if (!Number.isSafeInteger(end) || end < 0 || end > count) return fail("invalid range", 400);
+      const start = Math.max(0, end - 12);
+      const rows: string[] = pages ? pages.slice(start, end) : end ? await redis("LRANGE", key, start, end - 1) : [];
+      const items = rows.map((row, i) => ({ page: start + i + 1, entry: JSON.parse(row) }))
+        .filter(item => !item.entry.removed).reverse();
+      return Response.json({ items, next: start }, { headers: { "Cache-Control": "no-store" } });
+    }
+
     if (page > count) return fail("page not found", 404);
     const entry = page === 0 ? null : pages ? pages[page - 1] : await redis("LINDEX", key, page - 1);
     return Response.json({ count, admin: await isAdmin(), entry: entry ? JSON.parse(entry) : null }, {
