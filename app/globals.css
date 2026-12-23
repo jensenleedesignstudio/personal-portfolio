@@ -94,52 +94,95 @@ body:has(.writing-page) .moving-background::after {
 }
 
 .guestbook [data-turn] {
-  --turn: 560ms cubic-bezier(.42, 0, .35, 1) var(--direction, normal) both;
+  --turn: 680ms linear var(--direction, normal) both;
 }
 
 .guestbook [data-turn="back"] {
   --direction: reverse;
 }
 
-/* Only lift the paper between the rings and the coloured tabs. */
+[data-turn] .guest-sheet {
+  overflow: clip;
+}
+
+/* The binding stays fixed while the free edge lifts and bows. */
 .guest-sheet.turning {
   z-index: 1;
   pointer-events: none;
   background: url("/guestbook.webp") center / 100% 100%;
-  clip-path: inset(1.5% 6% 1.5% 12% round 0 3% 3% 0);
   transform-origin: 12% 50%;
   animation: turn-sheet var(--turn);
 }
 
+.guest-sheet.turning::before,
 .guest-sheet.turning::after,
 [data-turn] .guest-sheet:not(.turning)::after {
   content: "";
   position: absolute;
   inset: 1.5% 6% 1.5% 12%;
   pointer-events: none;
-  background: linear-gradient(90deg, #09041188, transparent 35%, #ffe6e833 75%, #11081788);
+}
+
+.guest-sheet.turning::before {
+  background: linear-gradient(95deg, #0c0511aa, transparent 25%, #ffe5ff30 58%, #110819b3 94%);
   animation: paper-light var(--turn);
+}
+
+/* The lower corner peels up first, showing the unmarked back of the paper. */
+.guest-sheet.turning::after {
+  background:
+    linear-gradient(90deg, #f6d9f436, transparent 19%, #11071787 54%, #ffdbfb4d 83%, #170d1f99 94%),
+    url("/guestbook.webp") 54% 50% / 132% 110%;
+  box-shadow: -4px 3px 8px #0c051344, -16px 8px 32px #090311ad, inset 1px 0 #ffedff80;
+  border-radius: 7% 0 0 5% / 43% 0 0 12%;
+  transform-origin: bottom left;
+  animation: paper-curl var(--turn);
 }
 
 [data-turn] .guest-sheet:not(.turning)::after {
   transform-origin: left;
-  background: linear-gradient(90deg, #100819cc 65%, transparent);
-  animation-name: paper-shadow;
+  background: linear-gradient(90deg, #0c0310ea 48%, #09020fc9 65%, #0a021255 83%, transparent);
+  animation: paper-shadow var(--turn);
 }
 
 @keyframes turn-sheet {
-  from { transform: perspective(2400px) rotateY(0) scaleY(1); }
-  85% { opacity: 1; }
-  to { transform: perspective(2400px) rotateY(-90deg) scaleY(.92); opacity: 0; }
+  0% {
+    clip-path: inset(1.5% 6% 1.5% 12% round 0 3% 3% 0);
+    transform: perspective(2200px) rotateY(0deg);
+  }
+  20% { transform: perspective(2200px) rotateY(-14deg) scaleX(.978); }
+  40% {
+    clip-path: inset(1.5% 6% 1.5% 12% round 0 29% 68% 0 / 0 2% 10% 0);
+    transform: perspective(2200px) rotateY(-42deg) scaleX(.98);
+  }
+  60% {
+    clip-path: inset(1.5% 6% 1.5% 12% round 0 60% 79% 0 / 0 6% 11% 0);
+    transform: perspective(2200px) rotateY(-69deg);
+  }
+  80% { transform: perspective(2500px) rotateY(-84deg); }
+  100% {
+    clip-path: inset(1.5% 6% 1.5% 12% round 0 80% 80% 0 / 0 9% 9% 0);
+    transform: perspective(3600px) rotateY(-90deg);
+  }
+}
+
+@keyframes paper-curl {
+  0%, 8% { transform: translateX(110%) skewX(-30deg); }
+  30% { transform: translateX(71%) skewX(-21deg); }
+  50% { transform: translateX(30%) skewX(-10deg); }
+  70% { transform: translateX(1%) skewX(-5deg); }
+  100% { transform: translateX(0%) skewX(0deg); }
 }
 
 @keyframes paper-light {
-  from { opacity: 0; transform: translateX(25%); }
-  to { opacity: 1; transform: translateX(-20%); }
+  0%, 100% { opacity: 0; }
+  45% { opacity: 1; }
 }
 
 @keyframes paper-shadow {
-  from { opacity: 0; }
-  50% { opacity: .85; transform: scaleX(.96); }
-  to { opacity: 0; transform: scaleX(0); }
+  0% { opacity: 0; transform: scaleX(1); }
+  32% { opacity: 1; transform: scaleX(1.22); }
+  50% { opacity: 1; transform: scaleX(1.01); }
+  75% { opacity: .7; transform: scaleX(.56); }
+  100% { opacity: 0; transform: scaleX(0); }
 }
